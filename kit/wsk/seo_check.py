@@ -7,6 +7,7 @@ The check fails when:
     not the latest page;
   - the addresses in sitemap.xml are not the same as the indexable pages.
 """
+import html
 import os
 import re
 import sys
@@ -35,7 +36,7 @@ def run(site, show=20):
             if missing:
                 errors.append("%s: no %s" % (rel, ", ".join(missing)))
             m = CANON_RE.search(text)
-            if m and m.group(1) != page_url(site.base_url, rel):
+            if m and html.unescape(m.group(1)) != page_url(site.base_url, rel):
                 errors.append("%s: canonical %s is not the page address" % (rel, m.group(1)))
         elif kind == "history":
             n_hist += 1
@@ -43,12 +44,12 @@ def run(site, show=20):
             if not r or "noindex" not in r.group(1):
                 errors.append("%s: old version is not noindex" % rel)
             want = site.base_url + indexer.history[rel]
-            if not c or c.group(1) != want:
+            if not c or html.unescape(c.group(1)) != want:
                 errors.append("%s: canonical is not the latest page %s" % (rel, want))
     smap = os.path.join(site.public, "sitemap.xml")
     if os.path.isfile(smap):
         with open(smap, encoding="utf-8") as fh:
-            listed = set(LOC_RE.findall(fh.read()))
+            listed = {html.unescape(u) for u in LOC_RE.findall(fh.read())}
         want = set(sitemap.indexable_urls(site))
         for u in sorted(want - listed)[:show]:
             errors.append("sitemap: %s is not in sitemap.xml" % u)

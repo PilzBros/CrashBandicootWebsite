@@ -101,6 +101,13 @@ exclude = []
 [flash]
 ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
 
+[contents]
+# The Flash menu of the home page opened the galleries. Its movies are lost, so
+# the contents page gives a link to each recovered page.
+enabled = true
+path = "/contents/"
+banner_link = true
+
 [crosslinks]
 enabled = true
 

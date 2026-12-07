@@ -25,6 +25,10 @@ change. It runs after versions and before sitemap. For each page:
   8. When the output has .php, .phtml, .asp, .aspx, .shtml, .jsp or .cfm
      files, the step adds rules to _headers, so that Cloudflare Pages sends
      them as text/html.
+  9. A link to a file on a host in [localize] wayback_hosts (for example the
+     downloads on download.microsoft.com) goes to the latest capture of that
+     file in cdx/external.cdx (the "id_" address, which gives the file).
+     When the file has no capture, the link does not change.
 
 Usage:
     bash kit/wsk localize <site> [--check]
@@ -35,7 +39,7 @@ import os
 import re
 import urllib.parse
 
-from wsk import config, crosslinks, sitepaths
+from wsk import cdx, config, crosslinks, sitepaths
 from wsk.html_util import (HEAD_RE, OLD_PAGE_EXT, block_re, is_redirect_shim, pages,
                            read, write)
 
@@ -88,12 +92,24 @@ class Localizer:
                 for u in p.get("urls", []) + [p["page"]]:
                     self.page_ts[sitepaths.url_to_rel(u)] = ts
                     self.main_rel[u] = sitepaths.url_to_rel(p["page"])
+        self.query_base = {}
         for path, qs in self.queries.items():
             for q in qs.values():
                 self.page_ts[q["file"].lstrip("/")] = q["ts"]
+                self.query_base[q["file"].lstrip("/")] = path
+        self.wb_hosts = {sitepaths.norm_host(h) for h in site.cfg.get("localize", {}).get("wayback_hosts", [])}
+        self.wb_files = {}
+        for line in cdx.named_rows(site, "external"):
+            f = line.split(" ")
+            if len(f) < 5 or f[4] != "200":
+                continue
+            k = self.ext_key(f[2])
+            if k[0] in self.wb_hosts and (k not in self.wb_files or self.wb_files[k][0] < f[1]):
+                self.wb_files[k] = (f[1], f[2])
         own = site["site"]["host"].lower()
         self.live = [e for e in crosslinks.load_map() if e["live"] and e["to"] != own]
-        self.stats = {"local": 0, "query": 0, "wayback": 0, "history file": 0, "script path": 0}
+        self.stats = {"local": 0, "query": 0, "wayback": 0, "history file": 0, "script path": 0,
+                      "wayback file": 0, "lowercase": 0}
 
     # ---- helpers ---------------------------------------------------------
     def exists(self, path):
@@ -120,6 +136,12 @@ class Localizer:
             frag = "#" + frag
         absu = urllib.parse.urljoin(base_url, html.unescape(raw))
         p = urllib.parse.urlsplit(absu)
+        if p.scheme in ("http", "https") and sitepaths.norm_host(p.hostname) in self.wb_hosts:
+            hit = self.wb_files.get(self.ext_key(absu))
+            if not hit:
+                return None
+            self.stats["wayback file"] += 1
+            return "https://web.archive.org/web/%sid_/%s" % hit
         if p.scheme not in ("http", "https") or not self.sp.own_host(p.hostname or ""):
             return None
         path = self.sp.norm_path(p.hostname or "", p.path or "/")
@@ -145,9 +167,20 @@ class Localizer:
             ts = self.page_ts_of(rel)
             self.stats["wayback"] += 1
             return "https://web.archive.org/web/%s/%s%s" % (ts, orig, frag)
+        elif self.sp.ci and path != self._as_given(base_url, raw):
+            # We do not have the file, but the link must have the same form
+            # as the other links, so that the gap lists have one address.
+            self.stats["lowercase"] += 1
+            q = "?" + p.query if p.query else ""
+            return urllib.parse.quote(path, safe="/%~._-") + q + frag
         else:
             return None
         return urllib.parse.quote(new, safe="/%~._-") + frag
+
+    @staticmethod
+    def ext_key(url):
+        p = urllib.parse.urlsplit(url)
+        return (sitepaths.norm_host(p.hostname), (p.path or "/").lower(), p.query.lower())
 
     def live_target(self, host, path):
         host = sitepaths.norm_host(host)
@@ -166,6 +199,10 @@ class Localizer:
             return "unchanged"
         m = BASE_RE.search(text[:6000])
         page_path = m.group(1) if m and m.group(1).startswith("/") else "/" + rel
+        if rel in self.query_base:
+            # A query page resolves its links as the original page did
+            # ("?sort=title" is the same page with another query).
+            page_path = self.query_base[rel]
         base_url = self.origin + page_path
 
         def swap(mm, is_link):

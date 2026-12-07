@@ -29,7 +29,7 @@ sites/
 ## What the site shows
 
 - Each page shows its latest real capture from the official dates (2002-01-01 to 2004-09-23).
-- The home page is the original Flash page. The Ruffle player plays the original `.swf` files in the browser.
+- The home page is the original Flash page. The Ruffle player plays the original `.swf` files in the browser. The Internet Archive does not have the Flash movies that the menu opens. Thus, the contents page (`/contents/`) has a link to each recovered page. The archive notice links to it.
 - Each text page has a PAGE HISTORY bar below the archive notice. The bar gives each distinct older capture of the page.
 - The domain showed parked and spam pages in 2001 and after the official site closed. These captures are not pages or versions of this site.
 - On 24 September 2004, the home page became a hub that only linked to the sites of other Crash games. The official dates of this site stop before that day.

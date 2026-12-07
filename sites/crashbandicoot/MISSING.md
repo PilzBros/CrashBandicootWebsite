@@ -6,15 +6,18 @@ This file tells which parts of `crashbandicoot.com` (2002 to 2004) and of the tw
 
 The home page (`/`, `home.html`, `home.jsp`) is a Flash movie, `home.swf`. We have `home.swf` and it plays with Ruffle. The menu and the sign-up button show.
 
-`home.swf` loads more Flash movies into its panels. The Internet Archive has no capture of these movies. Thus, the panels of the home page stay empty:
+`home.swf` loads more Flash movies into its panels. The Internet Archive has no capture of these movies. Thus, the panels of the home page stay empty. When you select an item of the menu, the panel shows "0 of 0k" and then stays black:
 
 - `home1.swf`, `home2.swf`, `home3.swf`
+- `feature1.swf`, `feature2.swf`, `feature3.swf`, `museum1.swf`, `museum2.swf`, `museum3.swf`, `download1.swf`, `download2.swf`, `download3.swf`, `ecard1.swf`, `ecard2.swf`, `ecard3.swf` (the menu items)
 - `wrath2.swf`, `wrath_ps2_features.swf`, `wrath_ps2_strategy.swf`, `wrath_ps2_bts.swf`, `wrath_ps2_press.swf`, `wrath_x_features.swf`, `wrath_x_bts.swf`, `wrath_x_press.swf`
 - `huge2.swf`, `huge_features.swf`, `huge_bts.swf`, `huge_press.swf`
 - `ntranc2.swf`, `ntranc_features.swf`, `ntranc_bts.swf`, `ntranc_press.swf`
 - `nitro2.swf` (only the 2003 home page uses it)
 
 We looked for each name in the full capture index of the domain. The only captures are from 2011 and 2024. They are redirects or pages of the later owner, not Flash movies.
+
+On the old site, these movies opened the gallery windows. To open the recovered galleries and other pages, use the contents page (`/contents/`). The archive notice at the top of each page links to it.
 
 ## Gallery pages
 

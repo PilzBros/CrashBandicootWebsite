@@ -26,6 +26,7 @@ from wsk.html_util import (HEAD_CLOSE_RE, NOINDEX_RE, block_re, count,
                            is_archived_redirect, is_redirect_shim, page_url, pages, read, report,
                            write)
 
+HTML_OPEN_RE = re.compile(r"<html\b[^>]*>", re.IGNORECASE)
 START = "<!-- seo:start -->"
 END = "<!-- seo:end -->"
 BLOCK_RE = block_re("seo")
@@ -208,12 +209,20 @@ def build_block(site, rel, url, title, description, robots, canonical, version=N
 
 def process(site, indexer, path, rel, check):
     original = read(path)
-    if not HEAD_CLOSE_RE.search(original):
-        return "skipped-no-head"
     kind = indexer.kind(rel, original)
     if kind in ("shim", "noindex") and START not in original:
         if kind == "shim" or NOINDEX_RE.search(original):
             return "skipped-" + kind
+    if not HEAD_CLOSE_RE.search(original):
+        if not original.strip():
+            return "skipped-empty"
+        # Many old pages (frame sets in particular) have no <head>. Browsers
+        # make one, so an empty one here changes nothing that a visitor sees.
+        hm = HTML_OPEN_RE.search(original)
+        at = hm.end() if hm else 0
+        original_with_head = original[:at] + "<head>\n</head>\n" + original[at:]
+    else:
+        original_with_head = original
     suffix = site["seo"]["title_suffix"]
     name = site["seo"]["site_name"]
     m = TITLE_RE.search(original)
@@ -234,7 +243,7 @@ def process(site, indexer, path, rel, check):
     block = build_block(site, rel, url, full_title, description, robots, canonical,
                         indexer.history_versions.get(rel))
 
-    work = BLOCK_RE.sub("", original)
+    work = BLOCK_RE.sub("", original_with_head)
     head_end = HEAD_CLOSE_RE.search(work).start()
     work = META_DESC_RE.sub("", work[:head_end]) + work[head_end:]
     new = HEAD_CLOSE_RE.sub(lambda _m: block + "\n</head>", work, count=1)

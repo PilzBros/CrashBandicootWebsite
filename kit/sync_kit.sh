@@ -29,6 +29,16 @@ git -C "$TMP/kit" -c advice.detachedHead=false checkout -q "$VERSION"
 COMMIT="$(git -C "$TMP/kit" rev-parse HEAD)"
 rm -rf "$TMP/kit/.git" "$TMP/kit/tests"
 printf 'version = %s\ncommit = %s\n' "$VERSION" "$COMMIT" > "$TMP/kit/KIT_VERSION"
-rm -rf "$REPO/kit"
-cp -a "$TMP/kit" "$REPO/kit"
+# Copy the new version next to the old one, then swap them with a rename. A
+# tool that runs from kit/ (for example a download) keeps its open files, and
+# kit/ is never empty or half copied.
+NEW="$REPO/.kit-new.$$"
+OLD="$REPO/.kit-old.$$"
+rm -rf "$NEW"
+cp -a "$TMP/kit" "$NEW"
+[ -e "$REPO/kit" ] && mv "$REPO/kit" "$OLD"
+mv "$NEW" "$REPO/kit"
+if [ -e "$OLD" ] && ! rm -rf "$OLD" 2>/dev/null; then
+  echo "note: could not remove $OLD now (files are in use). Remove it later." >&2
+fi
 echo "kit/ is now WaybackSiteKit $VERSION ($COMMIT)"

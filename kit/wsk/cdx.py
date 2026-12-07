@@ -54,18 +54,21 @@ def read_rows(path):
         return [line.rstrip("\n") for line in fh if line.strip()]
 
 
-def site_cdx_files(site):
+def site_cdx_files(site, external=False):
+    """The CDX files of the site. cdx/external.cdx (files on other hosts) is
+    only in the list when external is true."""
     folder = os.path.join(site.dir, "cdx")
     if not os.path.isdir(folder):
         return []
     return [os.path.join(folder, n) for n in sorted(os.listdir(folder))
-            if n.endswith((".cdx", ".cdx.gz"))]
+            if n.endswith((".cdx", ".cdx.gz"))
+            and (external or not n.startswith("external.cdx"))]
 
 
-def load_rows(site):
+def load_rows(site, external=False):
     """All CDX rows of a site, split into fields."""
     seen, out = set(), []
-    for path in site_cdx_files(site):
+    for path in site_cdx_files(site, external):
         for line in read_rows(path):
             if line in seen:
                 continue
@@ -78,10 +81,17 @@ def load_rows(site):
     return out
 
 
-def requisite_originals(site):
-    """Original addresses in cdx/requisites.cdx (see the requisites tool)."""
+def named_rows(site, name):
+    """The rows of cdx/<name>.cdx, or of cdx/<name>.cdx.gz when merge_into_site
+    packed the file because it is large."""
+    plain = os.path.join(site.dir, "cdx", name + ".cdx")
+    return read_rows(plain) + read_rows(plain + ".gz")
+
+
+def requisite_originals(site, name="requisites"):
+    """Original addresses in cdx/<name>.cdx (see the requisites tool)."""
     out = set()
-    for line in read_rows(os.path.join(site.dir, "cdx", "requisites.cdx")):
+    for line in named_rows(site, name):
         f = line.split(" ")
         if len(f) >= 3:
             out.add(f[2])

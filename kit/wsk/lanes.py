@@ -9,6 +9,9 @@ seconds, then 60, up to 600, and puts the job back in the queue.
 Settings (environment):
     WSK_LANES                    lanes to use (default: direct,atlanta,los-angeles,phoenix)
     WSK_LANE_DELAY               seconds between requests in one lane (default 3)
+    WSK_TMPDIR                   folder for the temporary response files (default:
+                                 TMPDIR). The tool makes it again when it is removed
+                                 during a long run.
     NORD_VPN_SERVICE_USERNAME    NordVPN service user name (for the SOCKS lanes)
     NORD_VPN_SERVICE_SECRET      NordVPN service password
 
@@ -52,12 +55,22 @@ class Result:
         self.seconds = seconds
 
 
+def tmp_dir():
+    """The folder for temporary files. A long download can run longer than the
+    session that started it, and some hosts remove the session's temporary
+    folder at its end. Thus, make the folder again when it is not there."""
+    d = os.environ.get("WSK_TMPDIR") or tempfile.gettempdir()
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
 def fetch(lane, url, follow=True, timeout=300):
     """One request. The body goes to a temporary file; the caller moves or
     deletes it."""
-    fd, body = tempfile.mkstemp(prefix="wsk-", suffix=".body")
+    d = tmp_dir()
+    fd, body = tempfile.mkstemp(prefix="wsk-", suffix=".body", dir=d)
     os.close(fd)
-    hfd, hdr = tempfile.mkstemp(prefix="wsk-", suffix=".hdr")
+    hfd, hdr = tempfile.mkstemp(prefix="wsk-", suffix=".hdr", dir=d)
     os.close(hfd)
     cmd = ["curl", "-s", "-m", str(timeout), "-A", UA, "-o", body, "-D", hdr,
            "-w", "%{http_code} %{url_effective}", "-K", "-"]
@@ -124,7 +137,14 @@ def run(jobs, handle, names=None, delay=None, max_tries=8, log=print):
                 job = q.get_nowait()
             except queue.Empty:
                 return
-            res = fetch(lane, job["url"], follow=job.get("follow", True))
+            try:
+                res = fetch(lane, job["url"], follow=job.get("follow", True))
+            except Exception as exc:   # a local error must not stop the lane
+                say("[%s] LOCAL ERROR, wait %ds: %s: %s" % (lane, backoff, job["url"], exc))
+                q.put(job)
+                time.sleep(backoff)
+                backoff = min(backoff * 2, 600)
+                continue
             try:
                 outcome = "retry" if res.code in RETRY_CODES else handle(job, res)
             except Exception as exc:   # one bad job must not stop the lane

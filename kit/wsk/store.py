@@ -78,10 +78,15 @@ def capture_rel(ts, original):
 
 def put(site_dir, rel, tmp_path):
     """Move a downloaded body into the store at rel. Never overwrite: when
-    another file is already at rel, use rel~2, rel~3 and so on. When the same
-    bytes are already there, delete the new copy. Returns (rel, sha256)."""
+    another file is already at rel, use rel~2, rel~3 and so on. When a folder
+    of rel is already a file, use <folder>~2 and so on. When the same bytes
+    are already there, delete the new copy. Returns (rel, sha256)."""
     digest = sha256_file(tmp_path)
     with _lock:
+        # A folder in rel can already be a file ("games/x" saved as a file,
+        # now "games/x/y.gif"). Then the folder gets the "~n" name, because a
+        # "~n" name of the file alone keeps the same blocked folder.
+        rel = _clear_parents(site_dir, rel)
         cand, n = rel, 1
         while True:
             dest = os.path.join(site_dir, cand)
@@ -96,6 +101,21 @@ def put(site_dir, rel, tmp_path):
                 return cand, digest
             n += 1
             cand = "%s~%d" % (rel, n)
+
+
+def _clear_parents(site_dir, rel):
+    """rel with each folder that is a file in the store changed to the first
+    free "<name>~n" folder."""
+    parts = rel.split("/")
+    path = site_dir
+    for i in range(len(parts) - 1):
+        cand, n = parts[i], 1
+        while os.path.isfile(os.path.join(path, cand)):
+            n += 1
+            cand = "%s~%d" % (parts[i], n)
+        parts[i] = cand
+        path = os.path.join(path, cand)
+    return "/".join(parts)
 
 
 def _parent_is_file(site_dir, rel):

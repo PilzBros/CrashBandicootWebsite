@@ -94,6 +94,8 @@ All downloads go through the lanes: the direct lane and the NordVPN SOCKS exits.
    bash kit/wsk.sh make_versions simcity3000
    ```
 
+   When you change `[download] exclude` or the official dates, add `--prune`. Then the tool also removes the files from `captures/` that no version uses. It does not change the raw store.
+
 7. Put the images, scripts, Flash files, downloads and query pages into `static/`. The tool also writes `manifest.json`:
 
    ```bash
@@ -153,6 +155,7 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | 2 | `normalize_charset` | Changes all pages to UTF-8. |
 | 3 | `versions` | Shows the latest capture on each page. Adds the PAGE HISTORY bar and the `/history/` pages. Makes redirect pages for the other addresses of a page (for example `default.asp`). |
 | 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
+| 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. The archive notice links to it. Use it when the menu of the old site is a lost Flash movie. |
 | 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. |
 | 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. |
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |
@@ -170,6 +173,16 @@ To run one step only, use `wsk.sh`. Add `--check` to report and not write:
 ```bash
 bash kit/wsk.sh seo <site> --check
 ```
+
+### Preview on the LAN
+
+To look at the build before it goes to Cloudflare Pages, do this command:
+
+```bash
+bash kit/wsk.sh preview <site> --port 8820
+```
+
+The preview obeys the `/*.<ext>` Content-Type rules in `_headers`, the `_redirects` lines with a fixed path, the 404 page, and the `/x` to `/x.html` rule of Cloudflare Pages. It does not do the `*` rules of `_redirects`.
 
 ### Cloudflare Pages
 
@@ -213,6 +226,46 @@ Settings for old servers, in `[site]` and `[versions]`:
 - `index_to_dir = "always"`: `dir/default.asp`, `dir/index.html` and the like are the page `dir/`, also when `dir/` has no capture. The other addresses get redirect pages.
 - `[download] scope` and `exclude` also set which pages belong to the site. On a shared host, put only the folder of the site in `scope`.
 
+## Missing content
+
+Old pages link to many addresses that the Internet Archive does not have. Each of these addresses must be in `known_missing.txt`, and `MISSING.md` must tell why. The `gaps` tool does this work for you.
+
+1. Build the site:
+
+   ```bash
+   bash kit/build.sh <site>
+   ```
+
+2. Write the list of missing addresses:
+
+   ```bash
+   bash kit/wsk.sh gaps <site> --write
+   ```
+
+3. Build the site again. The link check now accepts the missing addresses.
+
+The tool finds the reason for each address in the capture index and the fetch log. For example, the Internet Archive did not capture the address, or it has only redirect captures. The tool writes one block in `known_missing.txt` (`path:` and `anchor:` lines) and one block in `MISSING.md`. It does not change the other text of these files. Write your own notes outside the blocks.
+
+`[gaps] dynamic` in `site.toml` lists the path parts of server programs, for example `/cgi-bin/`. These addresses get the reason "server program".
+
+### Downloads on another host
+
+Old download pages often link to files on a different host, for example `download.microsoft.com`. To keep these files and to link them to their captures:
+
+1. Find the files and get their CDX rows. The rows go to `sites/<site>/cdx/external.cdx`:
+
+   ```bash
+   bash kit/wsk.sh requisites <site> --external download.microsoft.com
+   ```
+
+2. Download the files into the raw store:
+
+   ```bash
+   bash kit/wsk.sh download <site> --external
+   ```
+
+3. Put the host in `[localize] wayback_hosts` in `site.toml`. The build then changes each link to a file with a capture into a link to that capture. A link to a file with no capture does not change. Write these files in `MISSING.md`.
+
 ## Cross-links
 
 `linkmap.toml` maps each original host to our host. The `crosslinks` step changes only the build output. The archived files do not change.
@@ -237,6 +290,7 @@ Each site has its settings in `sites/<site>/site.toml`. The template from `new_s
 | `[versions]` | Version limit, session-code patterns, markers of captures that are not real. |
 | `[flash]` | Address of the Ruffle script. |
 | `[checks]` | File limit and extra issue-name patterns. |
+| `[gaps]` | Path parts of server programs, for the `gaps` tool. |
 | `[download]` | Hosts and paths to download, and patterns to skip. |
 
 ## Keep the kit copy up to date

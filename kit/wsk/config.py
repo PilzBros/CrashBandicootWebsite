@@ -88,11 +88,16 @@ DEFAULTS = {
     "flash": {
         "ruffle_url": "https://unpkg.com/@ruffle-rs/ruffle",
     },
+    "localize": {"wayback_hosts": []},
     "crosslinks": {"enabled": True},
+    "contents": {"enabled": False, "path": "/contents/", "banner_link": True},
     "checks": {
         "max_files": 19000,
         "max_file_bytes": 25 * 1024 * 1024,
         "issue_ref_patterns": [],
+    },
+    "gaps": {
+        "dynamic": ["/cgi-bin/", "/servlet/", "/servlets/"],
     },
     "download": {
         "scope": [],

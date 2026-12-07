@@ -41,7 +41,8 @@ Usage:
     bash kit/wsk download <site> --prefix /help/ --from 2002 --to 2003 --limit 50
 
 The rows of cdx/requisites.cdx (see the requisites tool) are downloaded too,
-also when they are outside [download] scope.
+also when they are outside [download] scope. With --external, the tool
+downloads only the rows of cdx/external.cdx (files on other hosts).
 """
 import argparse
 import base64
@@ -69,7 +70,10 @@ def in_scope(original, scopes):
         sh, _, sp = s.partition("/")
         sh = norm_host(sh)
         if host == sh or host.endswith("." + sh):
-            if not sp or path.startswith("/" + sp):
+            # The CDX server matches a prefix on the lowercase address, so the
+            # index has "/Games/X/" rows for the scope "/games/x". Compare the
+            # same way, or those captures are never downloaded.
+            if not sp or path.lower().startswith("/" + sp.lower()):
                 return True
     return False
 
@@ -81,8 +85,10 @@ def plan(site, args, done):
     t_from = (args.date_from or "").ljust(14, "0") if args.date_from else ""
     t_to = (args.date_to or "").ljust(14, "9") if args.date_to else ""
     requisites = cdx.requisite_originals(site)   # outside scope, used by the pages
+    if args.external:
+        requisites = cdx.requisite_originals(site, "external")
     seen, jobs = set(), []
-    rows = sorted(cdx.load_rows(site), key=lambda r: (r["urlkey"], r["timestamp"]))
+    rows = sorted(cdx.load_rows(site, args.external), key=lambda r: (r["urlkey"], r["timestamp"]))
     for r in rows:
         if r["statuscode"] not in statuses:
             continue
@@ -90,7 +96,10 @@ def plan(site, args, done):
             continue
         if t_from and r["timestamp"] < t_from or t_to and r["timestamp"] > t_to:
             continue
-        if not in_scope(r["original"], scopes) and r["original"] not in requisites:
+        if args.external:
+            if r["original"] not in requisites:
+                continue
+        elif not in_scope(r["original"], scopes) and r["original"] not in requisites:
             continue
         if args.prefix and not (urllib.parse.urlsplit(r["original"]).path or "/").startswith(args.prefix):
             continue
@@ -165,8 +174,12 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="download at most this many")
     ap.add_argument("--dry-run", action="store_true", help="show the plan, download nothing")
     ap.add_argument("--skip-test", action="store_true", help="do not test the lanes first")
+    ap.add_argument("--external", action="store_true",
+                    help="only the files in cdx/external.cdx (see the requisites tool)")
     args = ap.parse_args()
     site = config.Site(config.site_dir(args.site))
+    if args.external and args.mime == "text/html":
+        args.mime = "any"        # downloads are files, not pages
     if not cdx.site_cdx_files(site):
         sys.exit("download: no CDX index in %s/cdx. Run the cdx tool first." % site.dir)
     sdir = store.site_root(store.root(args.store), site.id)

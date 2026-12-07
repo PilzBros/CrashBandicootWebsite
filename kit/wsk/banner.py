@@ -55,6 +55,11 @@ def banner_html(site):
         if r["holder"]:
             text += " <i>%s</i> and the original site content are &copy; %s." % (
                 esc(s["game"]), esc(r["holder"].rstrip(".")))
+    c = site["contents"]
+    if c["enabled"] and c["banner_link"]:
+        path = c["path"] if c["path"].endswith(("/", ".html")) else c["path"] + "/"
+        text += (' <a href="%s" style="color:%s;">Open the list of all recovered pages</a>.'
+                 % (html.escape(path, quote=True), t["link"]))
     width = t["width"]
     width_attr = width[:-2] if width.endswith("px") else width
     style = "font-family:%s;font-size:%s;" % (t["font"], t["font_size"])

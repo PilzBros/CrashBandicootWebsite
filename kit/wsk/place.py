@@ -44,6 +44,7 @@ from wsk.make_versions import is_real
 REF_RE = re.compile(
     r"""(?:\b(?:src|href|background|data|value|lowsrc|dynsrc)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""",
     re.IGNORECASE)
+EMPTY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 WB_RE = re.compile(r"https?://web\.archive\.org/web/(\d{14})[a-z_]*/(.*)$")
 
 
@@ -65,6 +66,8 @@ def load_records(site, sdir, sp):
     for rec in store.read_log(sdir):
         if rec.get("kind") != "capture" or rec.get("status") != 200 or not rec.get("stored"):
             continue
+        if rec.get("sha256") == EMPTY_SHA256 or rec.get("bytes") == 0:
+            continue          # an empty response is not a file
         original, ts = real_address(rec)
         res = sp.site_path(original)
         if res is None and _key(original) in req_keys:

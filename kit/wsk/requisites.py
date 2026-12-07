@@ -18,8 +18,15 @@ Then "download <site> --mime any" also gets these files, and "place" puts them
 in static/ at their original paths. Links to pages (not files) outside the
 scope are not requisites: the build sends them to the Wayback Machine.
 
+With --external HOST, the tool finds the files on another host that the pages
+link to (for example the downloads on download.microsoft.com). The rows go to
+sites/<site>/cdx/external.cdx. "download <site> --external" gets these files
+into the raw store. "place" does not put them in static/. The build sends each
+link to a file with a capture to that capture ([localize] wayback_hosts).
+
 Usage:
     bash kit/wsk requisites <site> [--store DIR] [--dry-run] [--skip-test]
+    bash kit/wsk requisites <site> --external download.example.com
 """
 import argparse
 import json
@@ -37,19 +44,22 @@ ASSET_RE = re.compile(
     r"""|<link\b[^<>]*?\bhref|\bbackground|<param\b[^<>]*?\bvalue|<object\b[^<>]*?\bdata)"""
     r"""\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""",
     re.IGNORECASE)
+LINK_RE = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", re.IGNORECASE)
 PAGE_SUFFIX = (".htm", ".html", ".asp", ".aspx", ".php", ".shtml", ".jsp", ".cfm", "/")
 
 
-def asset_refs(data):
+def asset_refs(data, rx=ASSET_RE):
     text = data.decode("latin-1")
-    for m in ASSET_RE.finditer(text):
+    for m in rx.finditer(text):
         ref = (m.group(1) or m.group(2) or m.group(3) or "").strip()
         if ref and not ref.lower().startswith(("#", "javascript:", "data:", "mailto:")):
             yield ref
 
 
-def find(site):
-    """{lowercase key: original URL} of the files outside scope that pages use."""
+def find(site, external=None):
+    """{lowercase key: original URL} of the files outside scope that pages use,
+    or (with external hosts) of the files on those hosts that pages link to."""
+    external = {sitepaths.norm_host(h) for h in (external or [])}
     sp = sitepaths.SitePaths(site)
     sources = []
     vpath = site.path("versions")
@@ -71,12 +81,15 @@ def find(site):
             continue
         with open(path, "rb") as fh:
             data = fh.read()
-        for ref in asset_refs(data):
+        for ref in asset_refs(data, LINK_RE if external else ASSET_RE):
             u = urllib.parse.urljoin(original, ref)
             p = urllib.parse.urlsplit(u)
-            if p.scheme not in ("http", "https") or not sp.own_host(p.hostname or ""):
+            if p.scheme not in ("http", "https"):
                 continue
-            if sp.in_scope(p.hostname or "", p.path or "/", u):
+            if external:
+                if sitepaths.norm_host(p.hostname) not in external:
+                    continue
+            elif not sp.own_host(p.hostname or "") or sp.in_scope(p.hostname or "", p.path or "/", u):
                 continue
             if (p.path or "/").lower().endswith(PAGE_SUFFIX) or p.query:
                 continue
@@ -92,10 +105,14 @@ def main():
     ap.add_argument("--store", default=None, help="raw store folder (default: WSK_RAW_STORE)")
     ap.add_argument("--dry-run", action="store_true", help="list the files, ask nothing")
     ap.add_argument("--skip-test", action="store_true", help="do not test the lanes first")
+    ap.add_argument("--external", action="append", default=None, metavar="HOST",
+                    help="files on this other host that the pages link to (repeatable)")
     args = ap.parse_args()
     site = config.Site(config.site_dir(args.site))
-    found = find(site)
-    print("requisites: %d files outside [download] scope" % len(found))
+    found = find(site, args.external)
+    name = "external" if args.external else "requisites"
+    print("requisites: %d files %s" % (len(found), "on " + ", ".join(args.external)
+                                         if args.external else "outside [download] scope"))
     if args.dry_run:
         for k in sorted(found):
             print("  " + found[k])
@@ -106,14 +123,14 @@ def main():
     names = lanes.lane_names() if args.skip_test else lanes.test_lanes()
     if not names:
         sys.exit("requisites: no lane works.")
-    run_rel = "cdx/requisites-%s" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    run_rel = "cdx/%s-%s" % (name, time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     os.makedirs(os.path.join(sdir, run_rel), exist_ok=True)
     jobs = []
     for n, key in enumerate(sorted(found)):
         url = cdx.CDX + urllib.parse.urlencode([("url", found[key]), ("matchType", "exact")])
         jobs.append({"url": url, "n": n, "target": found[key]})
     with open(os.path.join(sdir, run_rel, "query.json"), "w") as fh:
-        json.dump({"kind": "requisites", "urls": [j["target"] for j in jobs],
+        json.dump({"kind": name, "urls": [j["target"] for j in jobs],
                    "fields": "urlkey timestamp original mimetype statuscode digest length",
                    "started": store.now()}, fh, indent=1)
     lines = []
@@ -131,7 +148,7 @@ def main():
         return "ok"
 
     stats = lanes.run(jobs, handle, names=names)
-    dest, before, after = cdx.merge_into_site(site, "requisites", lines)
+    dest, before, after = cdx.merge_into_site(site, name, lines)
     have = {l.split(" ")[0] for l in lines}
     print("requisites: %d of %d files have captures; %s now has %d rows (had %d)"
           % (len(have), len(found), os.path.relpath(dest, site.dir), after, before))

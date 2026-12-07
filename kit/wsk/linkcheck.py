@@ -12,13 +12,16 @@ The check reads every page (.html, .htm, .php) in the build output:
      Use --check-external to send a HEAD request to each one.
 
 A link that is in the site's known_missing.txt is a known gap (MISSING.md tells
-why). Known gaps are listed but do not stop the build. A line in that file is a
+why). A line "path: dir/file.gif" is one exact file of the site (the resolved
+target), and a line "anchor: dir/page.html#name" is one exact anchor. The gaps
+tool writes these lines. Known gaps are listed but do not stop the build. A line in that file is a
 URL substring, or "SOURCE_PREFIX -> URL_SUBSTRING" to apply it only to source
 pages under one path.
 
 The exit status is not zero when an internal link or an anchor is broken.
 """
 
+import json
 import os
 import posixpath
 import sys
@@ -152,6 +155,8 @@ def main():
                          "(repeatable), e.g. --exclude exchange/ --exclude teleport/")
     ap.add_argument("--summary", action="store_true",
                     help="group broken targets by extension + top-level dir")
+    ap.add_argument("--json", default=None,
+                    help="also write the broken links and anchors to this JSON file")
     ap.add_argument("--known-missing", default=None,
                     help="file of known gaps (default: the site's known_missing.txt)")
     args = ap.parse_args()
@@ -161,10 +166,16 @@ def main():
         args.known_missing = site.path("known_missing")
     args.public = site.public
 
-    known_patterns = []
+    known_patterns, known_paths, known_anchors = [], set(), set()
     if args.known_missing:
         with open(args.known_missing, encoding="utf-8") as fh:
             for line in fh:
+                if line.startswith("anchor: "):
+                    known_anchors.add(line[len("anchor: "):].strip())
+                    continue
+                if line.startswith("path: "):
+                    known_paths.add(line[len("path: "):].strip())
+                    continue
                 line = line.split("#", 1)[0].strip()
                 if line:
                     known_patterns.append(line)
@@ -220,6 +231,8 @@ def main():
                     frag = url[1:]
                     if frag in anchors.get(rel, set()):
                         n_anchor_ok += 1
+                    elif "%s#%s" % (rel, frag) in known_anchors:
+                        known_missing.append((rel, url))
                     else:
                         broken_anchor.append((rel, url, rel, frag))
                 else:
@@ -239,7 +252,7 @@ def main():
                 src = b.lstrip("/") + ("_" if b.endswith("/") else "")
             fs, target_rel = resolve_internal(root, src, url)
             if fs == "ESCAPE" or fs is None:
-                if is_known(known_patterns, rel, url):
+                if target_rel in known_paths or is_known(known_patterns, rel, url):
                     known_missing.append((rel, url))
                 else:
                     broken_internal.append((rel, url, target_rel))
@@ -253,6 +266,8 @@ def main():
                     and target_rel not in shim_pages:
                 if frag in anchors.get(target_rel, set()):
                     n_anchor_ok += 1
+                elif "%s#%s" % (target_rel, frag) in known_anchors:
+                    known_missing.append((rel, url))
                 else:
                     broken_anchor.append((rel, url, target_rel, frag))
 
@@ -284,7 +299,7 @@ def main():
     if known_missing:
         per_pat = {}
         for _src, url in known_missing:
-            pat = next((p for p in known_patterns if p in url), url)
+            pat = next((p for p in known_patterns if p in url), "path: and anchor: lines")
             per_pat[pat] = per_pat.get(pat, 0) + 1
         print(f"\nKNOWN GAPS (documented in MISSING.md: files that were never "
               f"archived, files served by redirect, or dynamic addresses): "
@@ -325,6 +340,11 @@ def main():
                   f"(original outbound links; for information, not a failure)")
             for u, why in dead[: args.max_show]:
                 print(f"    {u}  ({why})")
+
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as fh:
+            json.dump({"broken": broken_internal, "anchors": broken_anchor,
+                       "known": known_missing}, fh)
 
     ok = not broken_internal and not broken_anchor
     print("\nRESULT:", "PASS — no broken internal links or citation anchors"
