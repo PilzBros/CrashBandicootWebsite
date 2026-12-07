@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd">
+
+<HTML>
+
+ <HEAD>
+  <TITLE>Welcome</TITLE>
+
+  <META http-equiv="Content-Script-Type" content="text/javascript">
+
+  <SCRIPT TYPE="text/javascript" SRC="Dispatcher.js"></SCRIPT>
+
+  <SCRIPT LANGUAGE="VBScript" SRC="Dispatcher.vbs"></SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="#ffffff">
+
+  <SCRIPT LANGUAGE="JavaScript">
+
+    MM_FlashDispatch(
+	"home.html",
+	"5.0",
+	true,				// don't require latest rev. of plug-in
+	"installFlash.html",
+	!MM_FlashUserDemurred(),	// don't install if user said no once
+	"installFlash.html",
+	"installFlash.html",
+	false
+    );
+
+  </SCRIPT>
+  
+ </BODY>
+ 
+</HTML>

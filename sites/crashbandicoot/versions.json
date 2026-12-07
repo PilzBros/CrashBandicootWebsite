@@ -1,0 +1,1566 @@
+{
+ "generator": "WaybackSiteKit make_versions",
+ "note": "For each page: every distinct real capture, oldest first. The last one is the page. The build makes the PAGE HISTORY bar from this file.",
+ "pages": [
+  {
+   "page": "/",
+   "slug": "home",
+   "urls": [
+    "/"
+   ],
+   "captures": 859,
+   "versions": [
+    {
+     "ts": "20020327172800",
+     "rel": "history/home/20020327172800.html",
+     "url": "/",
+     "original": "http://www.crashbandicoot.com:80/",
+     "wayback": "https://web.archive.org/web/20020327172800id_/http://www.crashbandicoot.com:80/",
+     "capture": "20020327172800/www.crashbandicoot.com/index.html",
+     "sha256": "57b16e2bd30b0dab3c3b7e35a2debf9c0f40e2663d5e62cac8d62f400d75081f",
+     "text_changed": true
+    },
+    {
+     "ts": "20020526110143",
+     "rel": "history/home/20020526110143.html",
+     "url": "/",
+     "original": "http://www.crashbandicoot.com:80/",
+     "wayback": "https://web.archive.org/web/20020526110143id_/http://www.crashbandicoot.com:80/",
+     "capture": "20020526110143/www.crashbandicoot.com/index.html",
+     "sha256": "d73a27c0ca8a5e5ee41dd5f157c63e668fde7f42e9c467bf006aa2117ddb1546",
+     "text_changed": true
+    },
+    {
+     "ts": "20030523083840",
+     "rel": "history/home/20030523083840.html",
+     "url": "/",
+     "original": "http://crashbandicoot.com:80/",
+     "wayback": "https://web.archive.org/web/20030523083840id_/http://crashbandicoot.com:80/",
+     "capture": "20030523083840/crashbandicoot.com/index.html",
+     "sha256": "89597d82641a9817794a327bbd997edf4cfd1976bcb8b1eb42de310ea41de76a",
+     "text_changed": false
+    },
+    {
+     "ts": "20031130040125",
+     "rel": "history/home/20031130040125.html",
+     "url": "/",
+     "original": "http://www.crashbandicoot.com:80/",
+     "wayback": "https://web.archive.org/web/20031130040125id_/http://www.crashbandicoot.com:80/",
+     "capture": "20031130040125/www.crashbandicoot.com/index.html",
+     "sha256": "2828aedaab39edcc1b79156c85051ebd074b811dfa2a95162e8a17703278743f",
+     "text_changed": false
+    },
+    {
+     "ts": "20031218055632",
+     "rel": "history/home/20031218055632.html",
+     "url": "/",
+     "original": "http://crashbandicoot.com:80/",
+     "wayback": "https://web.archive.org/web/20031218055632id_/http://crashbandicoot.com:80/",
+     "capture": "20031218055632/crashbandicoot.com/index.html",
+     "sha256": "2ecfbc62f495e8da85e4f15929b340b40b543c83123a5eafd618dd464ec4c372",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/01.html",
+   "slug": "gallery-bts-01_html",
+   "urls": [
+    "/gallery/bts/01.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040324203810",
+     "rel": "history/gallery-bts-01_html/20040324203810.html",
+     "url": "/gallery/bts/01.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/01.html",
+     "wayback": "https://web.archive.org/web/20040324203810id_/http://www.crashbandicoot.com:80/gallery/bts/01.html",
+     "capture": "20040324203810/www.crashbandicoot.com/gallery/bts/01.html",
+     "sha256": "ac1a819803825a40c1b1454a22d8c2ae354c88c4fd367e2f5e99931857c847d7",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/02.html",
+   "slug": "gallery-bts-02_html",
+   "urls": [
+    "/gallery/bts/02.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630223234",
+     "rel": "history/gallery-bts-02_html/20020630223234.html",
+     "url": "/gallery/bts/02.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/02.html",
+     "wayback": "https://web.archive.org/web/20020630223234id_/http://www.crashbandicoot.com:80/gallery/bts/02.html",
+     "capture": "20020630223234/www.crashbandicoot.com/gallery/bts/02.html",
+     "sha256": "fca0fa00168766ae44f6acd063f52790b4a0960ecae4024bd17405fb3b5c86cc",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/03.html",
+   "slug": "gallery-bts-03_html",
+   "urls": [
+    "/gallery/bts/03.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20020630223206",
+     "rel": "history/gallery-bts-03_html/20020630223206.html",
+     "url": "/gallery/bts/03.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/03.html",
+     "wayback": "https://web.archive.org/web/20020630223206id_/http://www.crashbandicoot.com:80/gallery/bts/03.html",
+     "capture": "20020630223206/www.crashbandicoot.com/gallery/bts/03.html",
+     "sha256": "596d148417b231bbdb17449a65ff129f3fb06f049cc059396e62e3610e114d0c",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/04.html",
+   "slug": "gallery-bts-04_html",
+   "urls": [
+    "/gallery/bts/04.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20020630224017",
+     "rel": "history/gallery-bts-04_html/20020630224017.html",
+     "url": "/gallery/bts/04.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/04.html",
+     "wayback": "https://web.archive.org/web/20020630224017id_/http://www.crashbandicoot.com:80/gallery/bts/04.html",
+     "capture": "20020630224017/www.crashbandicoot.com/gallery/bts/04.html",
+     "sha256": "1651c3c2ed048ca16d6b2c3f627f971a118b42298abae5331be4530c0a2dee7d",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/05.html",
+   "slug": "gallery-bts-05_html",
+   "urls": [
+    "/gallery/bts/05.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20020630223824",
+     "rel": "history/gallery-bts-05_html/20020630223824.html",
+     "url": "/gallery/bts/05.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/05.html",
+     "wayback": "https://web.archive.org/web/20020630223824id_/http://www.crashbandicoot.com:80/gallery/bts/05.html",
+     "capture": "20020630223824/www.crashbandicoot.com/gallery/bts/05.html",
+     "sha256": "026e0d62cb45340767a3c95fb8ba0d02b6d22b09a407cb617e5644addb8b5ba0",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/06.html",
+   "slug": "gallery-bts-06_html",
+   "urls": [
+    "/gallery/bts/06.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20020630223721",
+     "rel": "history/gallery-bts-06_html/20020630223721.html",
+     "url": "/gallery/bts/06.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/06.html",
+     "wayback": "https://web.archive.org/web/20020630223721id_/http://www.crashbandicoot.com:80/gallery/bts/06.html",
+     "capture": "20020630223721/www.crashbandicoot.com/gallery/bts/06.html",
+     "sha256": "e28701a7475010bdae0618b163e4677f1cb25b5fb3c88d97c13a0e46c33b6452",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/07.html",
+   "slug": "gallery-bts-07_html",
+   "urls": [
+    "/gallery/bts/07.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20020630224640",
+     "rel": "history/gallery-bts-07_html/20020630224640.html",
+     "url": "/gallery/bts/07.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/07.html",
+     "wayback": "https://web.archive.org/web/20020630224640id_/http://www.crashbandicoot.com:80/gallery/bts/07.html",
+     "capture": "20020630224640/www.crashbandicoot.com/gallery/bts/07.html",
+     "sha256": "3de33b30eb0e5c3d13282610f6981ff3d9d238b795d94ace125dbf28bd187639",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/08.html",
+   "slug": "gallery-bts-08_html",
+   "urls": [
+    "/gallery/bts/08.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040325114930",
+     "rel": "history/gallery-bts-08_html/20040325114930.html",
+     "url": "/gallery/bts/08.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/08.html",
+     "wayback": "https://web.archive.org/web/20040325114930id_/http://www.crashbandicoot.com:80/gallery/bts/08.html",
+     "capture": "20040325114930/www.crashbandicoot.com/gallery/bts/08.html",
+     "sha256": "6c51afa44724b103516e9b03d0f29cce22ce17845fb432b1b12bfc368082c61d",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/bts/10.html",
+   "slug": "gallery-bts-10_html",
+   "urls": [
+    "/gallery/bts/10.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040325133142",
+     "rel": "history/gallery-bts-10_html/20040325133142.html",
+     "url": "/gallery/bts/10.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/bts/10.html",
+     "wayback": "https://web.archive.org/web/20040325133142id_/http://www.crashbandicoot.com:80/gallery/bts/10.html",
+     "capture": "20040325133142/www.crashbandicoot.com/gallery/bts/10.html",
+     "sha256": "6fdcf2f485cb6c42eea77d20922796ed99043921ac83239d5a6fc620f8dbb99c",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_1a.html",
+   "slug": "gallery-museum-crash_1a_html",
+   "urls": [
+    "/gallery/museum/crash_1a.html"
+   ],
+   "captures": 4,
+   "versions": [
+    {
+     "ts": "20040106024619",
+     "rel": "history/gallery-museum-crash_1a_html/20040106024619.html",
+     "url": "/gallery/museum/crash_1a.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_1a.html",
+     "wayback": "https://web.archive.org/web/20040106024619id_/http://www.crashbandicoot.com:80/gallery/museum/crash_1a.html",
+     "capture": "20040106024619/www.crashbandicoot.com/gallery/museum/crash_1a.html",
+     "sha256": "b35af3335167d39be793b88648b36020f5de1a4329b155e30c79fd142202f4cc",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_1b.html",
+   "slug": "gallery-museum-crash_1b_html",
+   "urls": [
+    "/gallery/museum/crash_1b.html"
+   ],
+   "captures": 7,
+   "versions": [
+    {
+     "ts": "20020406104733",
+     "rel": "history/gallery-museum-crash_1b_html/20020406104733.html",
+     "url": "/gallery/museum/crash_1b.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_1b.html",
+     "wayback": "https://web.archive.org/web/20020406104733id_/http://www.crashbandicoot.com:80/gallery/museum/crash_1b.html",
+     "capture": "20020406104733/www.crashbandicoot.com/gallery/museum/crash_1b.html",
+     "sha256": "a8f7eaa8cc6fafe1ed63ddbb169c4a2620587bfaa2519049334788dacd8592a0",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_1c.html",
+   "slug": "gallery-museum-crash_1c_html",
+   "urls": [
+    "/gallery/museum/crash_1c.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020406134114",
+     "rel": "history/gallery-museum-crash_1c_html/20020406134114.html",
+     "url": "/gallery/museum/crash_1c.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_1c.html",
+     "wayback": "https://web.archive.org/web/20020406134114id_/http://www.crashbandicoot.com:80/gallery/museum/crash_1c.html",
+     "capture": "20020406134114/www.crashbandicoot.com/gallery/museum/crash_1c.html",
+     "sha256": "2dbc40d80935d92d5df9a3dc8cdf4c43007d34564e4245846ee30d4d4ac21b6d",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_1d.html",
+   "slug": "gallery-museum-crash_1d_html",
+   "urls": [
+    "/gallery/museum/crash_1d.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020720164853",
+     "rel": "history/gallery-museum-crash_1d_html/20020720164853.html",
+     "url": "/gallery/museum/crash_1d.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_1d.html",
+     "wayback": "https://web.archive.org/web/20020720164853id_/http://www.crashbandicoot.com:80/gallery/museum/crash_1d.html",
+     "capture": "20020720164853/www.crashbandicoot.com/gallery/museum/crash_1d.html",
+     "sha256": "3b68d4b04bf69d3adacb35c276d646ddf66e9e74faff517b84002daa1b75a8ce",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_2a.html",
+   "slug": "gallery-museum-crash_2a_html",
+   "urls": [
+    "/gallery/museum/crash_2a.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020718174608",
+     "rel": "history/gallery-museum-crash_2a_html/20020718174608.html",
+     "url": "/gallery/museum/crash_2a.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_2a.html",
+     "wayback": "https://web.archive.org/web/20020718174608id_/http://www.crashbandicoot.com:80/gallery/museum/crash_2a.html",
+     "capture": "20020718174608/www.crashbandicoot.com/gallery/museum/crash_2a.html",
+     "sha256": "f049d2cfe5a46e3b1ef7713c0f796a53cd7273484cf85b2c94d6ada2c1125f9a",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_2b.html",
+   "slug": "gallery-museum-crash_2b_html",
+   "urls": [
+    "/gallery/museum/crash_2b.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020718174915",
+     "rel": "history/gallery-museum-crash_2b_html/20020718174915.html",
+     "url": "/gallery/museum/crash_2b.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_2b.html",
+     "wayback": "https://web.archive.org/web/20020718174915id_/http://www.crashbandicoot.com:80/gallery/museum/crash_2b.html",
+     "capture": "20020718174915/www.crashbandicoot.com/gallery/museum/crash_2b.html",
+     "sha256": "c531f01243db1fd59b606f7ce59f27316842376cdc9327ed7703cfe248b452e6",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_2c.html",
+   "slug": "gallery-museum-crash_2c_html",
+   "urls": [
+    "/gallery/museum/crash_2c.html"
+   ],
+   "captures": 4,
+   "versions": [
+    {
+     "ts": "20020718174517",
+     "rel": "history/gallery-museum-crash_2c_html/20020718174517.html",
+     "url": "/gallery/museum/crash_2c.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_2c.html",
+     "wayback": "https://web.archive.org/web/20020718174517id_/http://www.crashbandicoot.com:80/gallery/museum/crash_2c.html",
+     "capture": "20020718174517/www.crashbandicoot.com/gallery/museum/crash_2c.html",
+     "sha256": "10a6d8cb5b83b85f8e4cd3e30d53e0ab5c08fb062b06e73d7d6ed9b1d02e76b7",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_2d.html",
+   "slug": "gallery-museum-crash_2d_html",
+   "urls": [
+    "/gallery/museum/crash_2d.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020406101621",
+     "rel": "history/gallery-museum-crash_2d_html/20020406101621.html",
+     "url": "/gallery/museum/crash_2d.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_2d.html",
+     "wayback": "https://web.archive.org/web/20020406101621id_/http://www.crashbandicoot.com:80/gallery/museum/crash_2d.html",
+     "capture": "20020406101621/www.crashbandicoot.com/gallery/museum/crash_2d.html",
+     "sha256": "61525d22ecfefebb32229721f8026faffb06be7b6b1e58ca213fdaff6a31c8fc",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_3a.html",
+   "slug": "gallery-museum-crash_3a_html",
+   "urls": [
+    "/gallery/museum/crash_3a.html"
+   ],
+   "captures": 7,
+   "versions": [
+    {
+     "ts": "20020406101859",
+     "rel": "history/gallery-museum-crash_3a_html/20020406101859.html",
+     "url": "/gallery/museum/crash_3a.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_3a.html",
+     "wayback": "https://web.archive.org/web/20020406101859id_/http://www.crashbandicoot.com:80/gallery/museum/crash_3a.html",
+     "capture": "20020406101859/www.crashbandicoot.com/gallery/museum/crash_3a.html",
+     "sha256": "927b287acd62b57299dc37bce9d7380ef438eab2e3e65151529717d7ea2c37c1",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_3b.html",
+   "slug": "gallery-museum-crash_3b_html",
+   "urls": [
+    "/gallery/museum/crash_3b.html"
+   ],
+   "captures": 7,
+   "versions": [
+    {
+     "ts": "20020406104013",
+     "rel": "history/gallery-museum-crash_3b_html/20020406104013.html",
+     "url": "/gallery/museum/crash_3b.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_3b.html",
+     "wayback": "https://web.archive.org/web/20020406104013id_/http://www.crashbandicoot.com:80/gallery/museum/crash_3b.html",
+     "capture": "20020406104013/www.crashbandicoot.com/gallery/museum/crash_3b.html",
+     "sha256": "e95850c3fc25080b2210ff63f64c27df8a301f5751125850bdfce3807b1ef4da",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_3c.html",
+   "slug": "gallery-museum-crash_3c_html",
+   "urls": [
+    "/gallery/museum/crash_3c.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020630225135",
+     "rel": "history/gallery-museum-crash_3c_html/20020630225135.html",
+     "url": "/gallery/museum/crash_3c.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_3c.html",
+     "wayback": "https://web.archive.org/web/20020630225135id_/http://www.crashbandicoot.com:80/gallery/museum/crash_3c.html",
+     "capture": "20020630225135/www.crashbandicoot.com/gallery/museum/crash_3c.html",
+     "sha256": "734fa904f7bc168350a133a698224cb127ba301c0d56d65931a4d75cc8399827",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_3d.html",
+   "slug": "gallery-museum-crash_3d_html",
+   "urls": [
+    "/gallery/museum/crash_3d.html"
+   ],
+   "captures": 7,
+   "versions": [
+    {
+     "ts": "20020406104858",
+     "rel": "history/gallery-museum-crash_3d_html/20020406104858.html",
+     "url": "/gallery/museum/crash_3d.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_3d.html",
+     "wayback": "https://web.archive.org/web/20020406104858id_/http://www.crashbandicoot.com:80/gallery/museum/crash_3d.html",
+     "capture": "20020406104858/www.crashbandicoot.com/gallery/museum/crash_3d.html",
+     "sha256": "7750b45c423949b566afe57305062af3494562d7aa61270a453a2b8828409b2b",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_bash_a.html",
+   "slug": "gallery-museum-crash_bash_a_html",
+   "urls": [
+    "/gallery/museum/crash_bash_a.html"
+   ],
+   "captures": 4,
+   "versions": [
+    {
+     "ts": "20020630225719",
+     "rel": "history/gallery-museum-crash_bash_a_html/20020630225719.html",
+     "url": "/gallery/museum/crash_bash_a.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_bash_a.html",
+     "wayback": "https://web.archive.org/web/20020630225719id_/http://www.crashbandicoot.com:80/gallery/museum/crash_bash_a.html",
+     "capture": "20020630225719/www.crashbandicoot.com/gallery/museum/crash_bash_a.html",
+     "sha256": "9345d606b37ba897f64635c65b061e3597692b80a8d2b2a0ccfbee6b8256ce9d",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_bash_b.html",
+   "slug": "gallery-museum-crash_bash_b_html",
+   "urls": [
+    "/gallery/museum/crash_bash_b.html"
+   ],
+   "captures": 4,
+   "versions": [
+    {
+     "ts": "20020630225658",
+     "rel": "history/gallery-museum-crash_bash_b_html/20020630225658.html",
+     "url": "/gallery/museum/crash_bash_b.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_bash_b.html",
+     "wayback": "https://web.archive.org/web/20020630225658id_/http://www.crashbandicoot.com:80/gallery/museum/crash_bash_b.html",
+     "capture": "20020630225658/www.crashbandicoot.com/gallery/museum/crash_bash_b.html",
+     "sha256": "28768fda731eabcaa5ef4174384d7d5aba88e12f4a59a8a1611596dd0e30ea08",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_bash_c.html",
+   "slug": "gallery-museum-crash_bash_c_html",
+   "urls": [
+    "/gallery/museum/crash_bash_c.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020406102505",
+     "rel": "history/gallery-museum-crash_bash_c_html/20020406102505.html",
+     "url": "/gallery/museum/crash_bash_c.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_bash_c.html",
+     "wayback": "https://web.archive.org/web/20020406102505id_/http://www.crashbandicoot.com:80/gallery/museum/crash_bash_c.html",
+     "capture": "20020406102505/www.crashbandicoot.com/gallery/museum/crash_bash_c.html",
+     "sha256": "01d305dca3fd9389e172ef85651cbf7c1eddb03d889eeadb83a508abf570395c",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_bash_d.html",
+   "slug": "gallery-museum-crash_bash_d_html",
+   "urls": [
+    "/gallery/museum/crash_bash_d.html"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020406101855",
+     "rel": "history/gallery-museum-crash_bash_d_html/20020406101855.html",
+     "url": "/gallery/museum/crash_bash_d.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_bash_d.html",
+     "wayback": "https://web.archive.org/web/20020406101855id_/http://www.crashbandicoot.com:80/gallery/museum/crash_bash_d.html",
+     "capture": "20020406101855/www.crashbandicoot.com/gallery/museum/crash_bash_d.html",
+     "sha256": "16fa09b82ff017b36cebc0e6f231cf2d6ab4dddf60ac1af6f85af7778aa152ed",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_team_a.html",
+   "slug": "gallery-museum-crash_team_a_html",
+   "urls": [
+    "/gallery/museum/crash_team_a.html"
+   ],
+   "captures": 4,
+   "versions": [
+    {
+     "ts": "20020406104405",
+     "rel": "history/gallery-museum-crash_team_a_html/20020406104405.html",
+     "url": "/gallery/museum/crash_team_a.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_team_a.html",
+     "wayback": "https://web.archive.org/web/20020406104405id_/http://www.crashbandicoot.com:80/gallery/museum/crash_team_a.html",
+     "capture": "20020406104405/www.crashbandicoot.com/gallery/museum/crash_team_a.html",
+     "sha256": "38e981e601f899d467e0c069bbf50c785e0a0d1a4451858bd2b42aa104820591",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_team_b.html",
+   "slug": "gallery-museum-crash_team_b_html",
+   "urls": [
+    "/gallery/museum/crash_team_b.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20040410020043",
+     "rel": "history/gallery-museum-crash_team_b_html/20040410020043.html",
+     "url": "/gallery/museum/crash_team_b.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_team_b.html",
+     "wayback": "https://web.archive.org/web/20040410020043id_/http://www.crashbandicoot.com:80/gallery/museum/crash_team_b.html",
+     "capture": "20040410020043/www.crashbandicoot.com/gallery/museum/crash_team_b.html",
+     "sha256": "656b9fe1840aad36ce960deaa9d7e4306710afaada8179436b47e0b2f0dd29cc",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_team_c.html",
+   "slug": "gallery-museum-crash_team_c_html",
+   "urls": [
+    "/gallery/museum/crash_team_c.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020406141046",
+     "rel": "history/gallery-museum-crash_team_c_html/20020406141046.html",
+     "url": "/gallery/museum/crash_team_c.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_team_c.html",
+     "wayback": "https://web.archive.org/web/20020406141046id_/http://www.crashbandicoot.com:80/gallery/museum/crash_team_c.html",
+     "capture": "20020406141046/www.crashbandicoot.com/gallery/museum/crash_team_c.html",
+     "sha256": "c124fc4c75c24cce01f86c0e1e2bf81c77ccb8eb051dfa0b3afc7591338f0303",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/museum/crash_team_d.html",
+   "slug": "gallery-museum-crash_team_d_html",
+   "urls": [
+    "/gallery/museum/crash_team_d.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20040410015900",
+     "rel": "history/gallery-museum-crash_team_d_html/20040410015900.html",
+     "url": "/gallery/museum/crash_team_d.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/museum/crash_team_d.html",
+     "wayback": "https://web.archive.org/web/20040410015900id_/http://www.crashbandicoot.com:80/gallery/museum/crash_team_d.html",
+     "capture": "20040410015900/www.crashbandicoot.com/gallery/museum/crash_team_d.html",
+     "sha256": "2e7899452b3944ca5818f64ed798803e872e2d6e5637fe825b57d00fb6d7bb4c",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/19.html",
+   "slug": "gallery-ntranc_screenshots-19_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/19.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20030128193821",
+     "rel": "history/gallery-ntranc_screenshots-19_html/20030128193821.html",
+     "url": "/gallery/ntranc_screenshots/19.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/19.html",
+     "wayback": "https://web.archive.org/web/20030128193821id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/19.html",
+     "capture": "20030128193821/www.crashbandicoot.com/gallery/ntranc_screenshots/19.html",
+     "sha256": "54b7e83d64187bc3d2f0e560e9fd6c9593d525649c38a974d231b1860cbe2b4e",
+     "text_changed": true
+    },
+    {
+     "ts": "20040701093904",
+     "rel": "history/gallery-ntranc_screenshots-19_html/20040701093904.html",
+     "url": "/gallery/ntranc_screenshots/19.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/19.html",
+     "wayback": "https://web.archive.org/web/20040701093904id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/19.html",
+     "capture": "20040701093904/www.crashbandicoot.com/gallery/ntranc_screenshots/19.html",
+     "sha256": "8d6544cfa609f128f7348f0a9a71d4ef5600898168fb6314e9d5aaccd5ac1258",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/20.html",
+   "slug": "gallery-ntranc_screenshots-20_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/20.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20030128193749",
+     "rel": "history/gallery-ntranc_screenshots-20_html/20030128193749.html",
+     "url": "/gallery/ntranc_screenshots/20.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/20.html",
+     "wayback": "https://web.archive.org/web/20030128193749id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/20.html",
+     "capture": "20030128193749/www.crashbandicoot.com/gallery/ntranc_screenshots/20.html",
+     "sha256": "1d2ac27bb098f67d5d40bda9c87730b9e4834931e719c360635bf1b5d5202d53",
+     "text_changed": true
+    },
+    {
+     "ts": "20040701134419",
+     "rel": "history/gallery-ntranc_screenshots-20_html/20040701134419.html",
+     "url": "/gallery/ntranc_screenshots/20.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/20.html",
+     "wayback": "https://web.archive.org/web/20040701134419id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/20.html",
+     "capture": "20040701134419/www.crashbandicoot.com/gallery/ntranc_screenshots/20.html",
+     "sha256": "1b7790ce2f6f844bcf08238362b2c70e51bfe2e3a9340e6ec9bf2da7a8f6cc84",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/22.html",
+   "slug": "gallery-ntranc_screenshots-22_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/22.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040701214158",
+     "rel": "history/gallery-ntranc_screenshots-22_html/20040701214158.html",
+     "url": "/gallery/ntranc_screenshots/22.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/22.html",
+     "wayback": "https://web.archive.org/web/20040701214158id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/22.html",
+     "capture": "20040701214158/www.crashbandicoot.com/gallery/ntranc_screenshots/22.html",
+     "sha256": "235e021285b5588cf0419b41a615f6e996a990bc4d7975a0c2299c3106a8fd7e",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/23.html",
+   "slug": "gallery-ntranc_screenshots-23_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/23.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040702032618",
+     "rel": "history/gallery-ntranc_screenshots-23_html/20040702032618.html",
+     "url": "/gallery/ntranc_screenshots/23.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/23.html",
+     "wayback": "https://web.archive.org/web/20040702032618id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/23.html",
+     "capture": "20040702032618/www.crashbandicoot.com/gallery/ntranc_screenshots/23.html",
+     "sha256": "4fd66669e71923e5c02fc8260944382a4b6248d073b9c71e8730395769bc9657",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/24.html",
+   "slug": "gallery-ntranc_screenshots-24_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/24.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040702031631",
+     "rel": "history/gallery-ntranc_screenshots-24_html/20040702031631.html",
+     "url": "/gallery/ntranc_screenshots/24.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/24.html",
+     "wayback": "https://web.archive.org/web/20040702031631id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/24.html",
+     "capture": "20040702031631/www.crashbandicoot.com/gallery/ntranc_screenshots/24.html",
+     "sha256": "d6334ef37f036cd5e2025301cc1ef797afa1608c8ff3e8312792f01c999e92d5",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/25.html",
+   "slug": "gallery-ntranc_screenshots-25_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/25.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040701214221",
+     "rel": "history/gallery-ntranc_screenshots-25_html/20040701214221.html",
+     "url": "/gallery/ntranc_screenshots/25.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/25.html",
+     "wayback": "https://web.archive.org/web/20040701214221id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/25.html",
+     "capture": "20040701214221/www.crashbandicoot.com/gallery/ntranc_screenshots/25.html",
+     "sha256": "7ab9285592fb3e1cb18f35c45505be75da889aa440dd1ceb72976584e11c1d08",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/26.html",
+   "slug": "gallery-ntranc_screenshots-26_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/26.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20030128193611",
+     "rel": "history/gallery-ntranc_screenshots-26_html/20030128193611.html",
+     "url": "/gallery/ntranc_screenshots/26.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/26.html",
+     "wayback": "https://web.archive.org/web/20030128193611id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/26.html",
+     "capture": "20030128193611/www.crashbandicoot.com/gallery/ntranc_screenshots/26.html",
+     "sha256": "3d0652a3b39e2bb6de1043f598198b6e40b61dab2117ee1a89fd666484a68318",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ntranc_screenshots/27.html",
+   "slug": "gallery-ntranc_screenshots-27_html",
+   "urls": [
+    "/gallery/ntranc_screenshots/27.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20030128193530",
+     "rel": "history/gallery-ntranc_screenshots-27_html/20030128193530.html",
+     "url": "/gallery/ntranc_screenshots/27.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/27.html",
+     "wayback": "https://web.archive.org/web/20030128193530id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/27.html",
+     "capture": "20030128193530/www.crashbandicoot.com/gallery/ntranc_screenshots/27.html",
+     "sha256": "265a7ea41c990178b5bfdc80d0954ca67e4707dc72dd0cac98e48fd35aadb32e",
+     "text_changed": true
+    },
+    {
+     "ts": "20040701134448",
+     "rel": "history/gallery-ntranc_screenshots-27_html/20040701134448.html",
+     "url": "/gallery/ntranc_screenshots/27.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/27.html",
+     "wayback": "https://web.archive.org/web/20040701134448id_/http://www.crashbandicoot.com:80/gallery/ntranc_screenshots/27.html",
+     "capture": "20040701134448/www.crashbandicoot.com/gallery/ntranc_screenshots/27.html",
+     "sha256": "efc7ce30b1f760d375bf8d0a32fbb8fae2f56457fc86b8df8107c6a1db476363",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_clips/mech_03.html",
+   "slug": "gallery-ps2_clips-mech_03_html",
+   "urls": [
+    "/gallery/ps2_clips/mech_03.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040325152206",
+     "rel": "history/gallery-ps2_clips-mech_03_html/20040325152206.html",
+     "url": "/gallery/ps2_clips/mech_03.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_clips/mech_03.html",
+     "wayback": "https://web.archive.org/web/20040325152206id_/http://www.crashbandicoot.com:80/gallery/ps2_clips/mech_03.html",
+     "capture": "20040325152206/www.crashbandicoot.com/gallery/ps2_clips/mech_03.html",
+     "sha256": "96b60bb09a6dc419842588acd158ec6d5e6be34c1f6ecaf660caaf473b58004e",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/10.html",
+   "slug": "gallery-ps2_screenshots-10_html",
+   "urls": [
+    "/gallery/ps2_screenshots/10.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091154",
+     "rel": "history/gallery-ps2_screenshots-10_html/20020804091154.html",
+     "url": "/gallery/ps2_screenshots/10.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/10.html",
+     "wayback": "https://web.archive.org/web/20020804091154id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/10.html",
+     "capture": "20020804091154/www.crashbandicoot.com/gallery/ps2_screenshots/10.html",
+     "sha256": "5ea3eddf6d77a115ae1e64ecc95f3ae4b230607d62fc57f9c992746f96b09f4f",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/11.html",
+   "slug": "gallery-ps2_screenshots-11_html",
+   "urls": [
+    "/gallery/ps2_screenshots/11.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091902",
+     "rel": "history/gallery-ps2_screenshots-11_html/20020804091902.html",
+     "url": "/gallery/ps2_screenshots/11.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/11.html",
+     "wayback": "https://web.archive.org/web/20020804091902id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/11.html",
+     "capture": "20020804091902/www.crashbandicoot.com/gallery/ps2_screenshots/11.html",
+     "sha256": "40be5889e316097c4499b663a43e2689ae7ac9d6f8a3b214c5ebfbf4420a4f89",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/12.html",
+   "slug": "gallery-ps2_screenshots-12_html",
+   "urls": [
+    "/gallery/ps2_screenshots/12.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020805050758",
+     "rel": "history/gallery-ps2_screenshots-12_html/20020805050758.html",
+     "url": "/gallery/ps2_screenshots/12.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/12.html",
+     "wayback": "https://web.archive.org/web/20020805050758id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/12.html",
+     "capture": "20020805050758/www.crashbandicoot.com/gallery/ps2_screenshots/12.html",
+     "sha256": "8bbecd37c56fcf28b52fc9e98fdfce1187a3015a4bce48df1eae7a6f6227ce26",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/13.html",
+   "slug": "gallery-ps2_screenshots-13_html",
+   "urls": [
+    "/gallery/ps2_screenshots/13.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091251",
+     "rel": "history/gallery-ps2_screenshots-13_html/20020804091251.html",
+     "url": "/gallery/ps2_screenshots/13.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/13.html",
+     "wayback": "https://web.archive.org/web/20020804091251id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/13.html",
+     "capture": "20020804091251/www.crashbandicoot.com/gallery/ps2_screenshots/13.html",
+     "sha256": "144e9f424ddcbcaf202f2c62bbce9c99f99463cbfa3dc281af5d47fc9e917511",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/14.html",
+   "slug": "gallery-ps2_screenshots-14_html",
+   "urls": [
+    "/gallery/ps2_screenshots/14.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091841",
+     "rel": "history/gallery-ps2_screenshots-14_html/20020804091841.html",
+     "url": "/gallery/ps2_screenshots/14.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/14.html",
+     "wayback": "https://web.archive.org/web/20020804091841id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/14.html",
+     "capture": "20020804091841/www.crashbandicoot.com/gallery/ps2_screenshots/14.html",
+     "sha256": "140f27859ce287cd613078a132f57ee152b3750da7fa11c232f64ad3aa76fc3c",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/15.html",
+   "slug": "gallery-ps2_screenshots-15_html",
+   "urls": [
+    "/gallery/ps2_screenshots/15.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091207",
+     "rel": "history/gallery-ps2_screenshots-15_html/20020804091207.html",
+     "url": "/gallery/ps2_screenshots/15.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/15.html",
+     "wayback": "https://web.archive.org/web/20020804091207id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/15.html",
+     "capture": "20020804091207/www.crashbandicoot.com/gallery/ps2_screenshots/15.html",
+     "sha256": "78b01d0d02eb7fe9f728133ca65ce23bfaf5d92f8476e9291186ebbd8b6fd5e3",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/16.html",
+   "slug": "gallery-ps2_screenshots-16_html",
+   "urls": [
+    "/gallery/ps2_screenshots/16.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20030608080100",
+     "rel": "history/gallery-ps2_screenshots-16_html/20030608080100.html",
+     "url": "/gallery/ps2_screenshots/16.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/16.html",
+     "wayback": "https://web.archive.org/web/20030608080100id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/16.html",
+     "capture": "20030608080100/www.crashbandicoot.com/gallery/ps2_screenshots/16.html",
+     "sha256": "e1a97a61344458422db7dce37acd2ef1c7119dab04e2efbbd04dff693e81f144",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/17.html",
+   "slug": "gallery-ps2_screenshots-17_html",
+   "urls": [
+    "/gallery/ps2_screenshots/17.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091708",
+     "rel": "history/gallery-ps2_screenshots-17_html/20020804091708.html",
+     "url": "/gallery/ps2_screenshots/17.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/17.html",
+     "wayback": "https://web.archive.org/web/20020804091708id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/17.html",
+     "capture": "20020804091708/www.crashbandicoot.com/gallery/ps2_screenshots/17.html",
+     "sha256": "1e961041369f7b7b8fc6e649a2dd9d614f1ce102838f57c3aae6b991851c4bcc",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/ps2_screenshots/18.html",
+   "slug": "gallery-ps2_screenshots-18_html",
+   "urls": [
+    "/gallery/ps2_screenshots/18.html"
+   ],
+   "captures": 3,
+   "versions": [
+    {
+     "ts": "20020804091143",
+     "rel": "history/gallery-ps2_screenshots-18_html/20020804091143.html",
+     "url": "/gallery/ps2_screenshots/18.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/ps2_screenshots/18.html",
+     "wayback": "https://web.archive.org/web/20020804091143id_/http://www.crashbandicoot.com:80/gallery/ps2_screenshots/18.html",
+     "capture": "20020804091143/www.crashbandicoot.com/gallery/ps2_screenshots/18.html",
+     "sha256": "e9d8a183be45a78a606439cd01ba879789110d1a78f3bd2bb834a8884e38e410",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/01.html",
+   "slug": "gallery-screenshots-01_html",
+   "urls": [
+    "/gallery/screenshots/01.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630230305",
+     "rel": "history/gallery-screenshots-01_html/20020630230305.html",
+     "url": "/gallery/screenshots/01.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/01.html",
+     "wayback": "https://web.archive.org/web/20020630230305id_/http://www.crashbandicoot.com:80/gallery/screenshots/01.html",
+     "capture": "20020630230305/www.crashbandicoot.com/gallery/screenshots/01.html",
+     "sha256": "c44cb576b464fd08d403cbb28bd1dd65a3ef8c13be912a48252b82edf3bb3b6e",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/03.html",
+   "slug": "gallery-screenshots-03_html",
+   "urls": [
+    "/gallery/screenshots/03.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630231149",
+     "rel": "history/gallery-screenshots-03_html/20020630231149.html",
+     "url": "/gallery/screenshots/03.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/03.html",
+     "wayback": "https://web.archive.org/web/20020630231149id_/http://www.crashbandicoot.com:80/gallery/screenshots/03.html",
+     "capture": "20020630231149/www.crashbandicoot.com/gallery/screenshots/03.html",
+     "sha256": "f743d5de568a5ce61250c592d32ec1cad88d2475a7af9986531f496bde10ce33",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/04.html",
+   "slug": "gallery-screenshots-04_html",
+   "urls": [
+    "/gallery/screenshots/04.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630231618",
+     "rel": "history/gallery-screenshots-04_html/20020630231618.html",
+     "url": "/gallery/screenshots/04.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/04.html",
+     "wayback": "https://web.archive.org/web/20020630231618id_/http://www.crashbandicoot.com:80/gallery/screenshots/04.html",
+     "capture": "20020630231618/www.crashbandicoot.com/gallery/screenshots/04.html",
+     "sha256": "880ea78676611a24a91eb9e5a8f7300dc96d9c9a47e313d3df54863c65b82001",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/06.html",
+   "slug": "gallery-screenshots-06_html",
+   "urls": [
+    "/gallery/screenshots/06.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630231827",
+     "rel": "history/gallery-screenshots-06_html/20020630231827.html",
+     "url": "/gallery/screenshots/06.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/06.html",
+     "wayback": "https://web.archive.org/web/20020630231827id_/http://www.crashbandicoot.com:80/gallery/screenshots/06.html",
+     "capture": "20020630231827/www.crashbandicoot.com/gallery/screenshots/06.html",
+     "sha256": "e2760e80e6ddf30266a979403d06576bd501a40a5352465d15df030c224e38e7",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/07.html",
+   "slug": "gallery-screenshots-07_html",
+   "urls": [
+    "/gallery/screenshots/07.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630232040",
+     "rel": "history/gallery-screenshots-07_html/20020630232040.html",
+     "url": "/gallery/screenshots/07.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/07.html",
+     "wayback": "https://web.archive.org/web/20020630232040id_/http://www.crashbandicoot.com:80/gallery/screenshots/07.html",
+     "capture": "20020630232040/www.crashbandicoot.com/gallery/screenshots/07.html",
+     "sha256": "1998ad52b2724c52552a82ac79cb9277bcb337a0a0e07a8be4cc8232dad807c2",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/08.html",
+   "slug": "gallery-screenshots-08_html",
+   "urls": [
+    "/gallery/screenshots/08.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630232625",
+     "rel": "history/gallery-screenshots-08_html/20020630232625.html",
+     "url": "/gallery/screenshots/08.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/08.html",
+     "wayback": "https://web.archive.org/web/20020630232625id_/http://www.crashbandicoot.com:80/gallery/screenshots/08.html",
+     "capture": "20020630232625/www.crashbandicoot.com/gallery/screenshots/08.html",
+     "sha256": "d3506d3d3735429d5662d009c26343476f45681d79239431eccb103910f5deaa",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/gallery/screenshots/09.html",
+   "slug": "gallery-screenshots-09_html",
+   "urls": [
+    "/gallery/screenshots/09.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020630232800",
+     "rel": "history/gallery-screenshots-09_html/20020630232800.html",
+     "url": "/gallery/screenshots/09.html",
+     "original": "http://www.crashbandicoot.com:80/gallery/screenshots/09.html",
+     "wayback": "https://web.archive.org/web/20020630232800id_/http://www.crashbandicoot.com:80/gallery/screenshots/09.html",
+     "capture": "20020630232800/www.crashbandicoot.com/gallery/screenshots/09.html",
+     "sha256": "ea03d97b364105f8256fa2c9eb6123bf1c9e7a9a45d2a3f6598113644da8f47d",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/home.html",
+   "slug": "home_html",
+   "urls": [
+    "/home.html"
+   ],
+   "captures": 14,
+   "versions": [
+    {
+     "ts": "20020324230710",
+     "rel": "history/home_html/20020324230710.html",
+     "url": "/home.html",
+     "original": "http://www.crashbandicoot.com:80/home.html",
+     "wayback": "https://web.archive.org/web/20020324230710id_/http://www.crashbandicoot.com:80/home.html",
+     "capture": "20020324230710/www.crashbandicoot.com/home.html",
+     "sha256": "36c794f74752178d95c186511ab79ce68524504c4bb9a9b3ff0dcb62a4c2209a",
+     "text_changed": true
+    },
+    {
+     "ts": "20020604070124",
+     "rel": "history/home_html/20020604070124.html",
+     "url": "/home.html",
+     "original": "http://www.crashbandicoot.com:80/home.html",
+     "wayback": "https://web.archive.org/web/20020604070124id_/http://www.crashbandicoot.com:80/home.html",
+     "capture": "20020604070124/www.crashbandicoot.com/home.html",
+     "sha256": "056863ecd3e016ee8bc015f1d488438cbe4b489f3ded55a702fdb5e4deac3c9b",
+     "text_changed": false
+    },
+    {
+     "ts": "20030207141331",
+     "rel": "history/home_html/20030207141331.html",
+     "url": "/home.html",
+     "original": "http://crashbandicoot.com:80/home.html",
+     "wayback": "https://web.archive.org/web/20030207141331id_/http://crashbandicoot.com:80/home.html",
+     "capture": "20030207141331/crashbandicoot.com/home.html",
+     "sha256": "3022d68e1cf716e06fe97a7b76a975fd01b0090bfb9624e26da2cd3715ec0b7a",
+     "text_changed": false
+    },
+    {
+     "ts": "20031206094356",
+     "rel": "history/home_html/20031206094356.html",
+     "url": "/home.html",
+     "original": "http://www.crashbandicoot.com:80/home.html",
+     "wayback": "https://web.archive.org/web/20031206094356id_/http://www.crashbandicoot.com:80/home.html",
+     "capture": "20031206094356/www.crashbandicoot.com/home.html",
+     "sha256": "7bc7a0bc333f990924b8746909cd239e29e779816497db9a79b96436ac18adc4",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/home.jsp",
+   "slug": "home_jsp",
+   "urls": [
+    "/home.jsp"
+   ],
+   "captures": 46,
+   "versions": [
+    {
+     "ts": "20031217093555",
+     "rel": "history/home_jsp/20031217093555.html",
+     "url": "/home.jsp",
+     "original": "http://www.crashbandicoot.com:80/home.jsp",
+     "wayback": "https://web.archive.org/web/20031217093555id_/http://www.crashbandicoot.com:80/home.jsp",
+     "capture": "20031217093555/www.crashbandicoot.com/home.jsp",
+     "sha256": "7818deb9ab9ec94a860b012c4d482d2834540f3f66cd17a410e8d53e0ebcbace",
+     "text_changed": true
+    },
+    {
+     "ts": "20040401181120",
+     "rel": "history/home_jsp/20040401181120.html",
+     "url": "/home.jsp",
+     "original": "http://www.crashbandicoot.com:80/home.jsp",
+     "wayback": "https://web.archive.org/web/20040401181120id_/http://www.crashbandicoot.com:80/home.jsp",
+     "capture": "20040401181120/www.crashbandicoot.com/home.jsp",
+     "sha256": "b2a94a9442bf52e50f20245f743b84144f67312c71a23d81136fc88460b8ff44",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/home.php",
+   "slug": "home_php",
+   "urls": [
+    "/home.php"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20030608081115",
+     "rel": "history/home_php/20030608081115.html",
+     "url": "/home.php",
+     "original": "http://www.crashbandicoot.com:80/home.php",
+     "wayback": "https://web.archive.org/web/20030608081115id_/http://www.crashbandicoot.com:80/home.php",
+     "capture": "20030608081115/www.crashbandicoot.com/home.php",
+     "sha256": "3022d68e1cf716e06fe97a7b76a975fd01b0090bfb9624e26da2cd3715ec0b7a",
+     "text_changed": true
+    },
+    {
+     "ts": "20030708093637",
+     "rel": "history/home_php/20030708093637.html",
+     "url": "/home.php",
+     "original": "http://crashbandicoot.com:80/home.php",
+     "wayback": "https://web.archive.org/web/20030708093637id_/http://crashbandicoot.com:80/home.php",
+     "capture": "20030708093637/crashbandicoot.com/home.php",
+     "sha256": "6e38b60255cea33f9b1ab233a57afb411638fc5684024612cd3ac1408b7e6657",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/installFlash.html",
+   "slug": "installFlash_html",
+   "urls": [
+    "/installFlash.html"
+   ],
+   "captures": 8,
+   "versions": [
+    {
+     "ts": "20020421092609",
+     "rel": "history/installFlash_html/20020421092609.html",
+     "url": "/installFlash.html",
+     "original": "http://www.crashbandicoot.com:80/installFlash.html",
+     "wayback": "https://web.archive.org/web/20020421092609id_/http://www.crashbandicoot.com:80/installFlash.html",
+     "capture": "20020421092609/www.crashbandicoot.com/installFlash.html",
+     "sha256": "be7a0eec4db20ca95324bea7d78b127300256fc7d4eaa7a668386b43b5649791",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/newsletter.html",
+   "slug": "newsletter_html",
+   "urls": [
+    "/newsletter.html"
+   ],
+   "captures": 2,
+   "versions": [
+    {
+     "ts": "20021206085802",
+     "rel": "history/newsletter_html/20021206085802.html",
+     "url": "/newsletter.html",
+     "original": "http://www.crashbandicoot.com:80/newsletter.html",
+     "wayback": "https://web.archive.org/web/20021206085802id_/http://www.crashbandicoot.com:80/newsletter.html",
+     "capture": "20021206085802/www.crashbandicoot.com/newsletter.html",
+     "sha256": "9e036cca3858a8a01ce08c286053ce92dde5bb4d80e03db163dd5a82c02a2579",
+     "text_changed": true
+    },
+    {
+     "ts": "20040426004133",
+     "rel": "history/newsletter_html/20040426004133.html",
+     "url": "/newsletter.html",
+     "original": "http://www.crashbandicoot.com:80/newsletter.html",
+     "wayback": "https://web.archive.org/web/20040426004133id_/http://www.crashbandicoot.com:80/newsletter.html",
+     "capture": "20040426004133/www.crashbandicoot.com/newsletter.html",
+     "sha256": "2e72f69c66663474f43fac25f0bca4b7aaa9524b7bdbb9c8680c3139cffbeaf8",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/screengrabs/grab_1.html",
+   "slug": "screengrabs-grab_1_html",
+   "urls": [
+    "/screengrabs/grab_1.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020220122647",
+     "rel": "history/screengrabs-grab_1_html/20020220122647.html",
+     "url": "/screengrabs/grab_1.html",
+     "original": "http://www.crashbandicoot.com:80/screengrabs/grab_1.html",
+     "wayback": "https://web.archive.org/web/20020220122647id_/http://www.crashbandicoot.com:80/screengrabs/grab_1.html",
+     "capture": "20020220122647/www.crashbandicoot.com/screengrabs/grab_1.html",
+     "sha256": "63613fea0246387ea82d990dd547ba8116973bddbb55369a5011ac91d5578508",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/screengrabs/grab_2.html",
+   "slug": "screengrabs-grab_2_html",
+   "urls": [
+    "/screengrabs/grab_2.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020310012820",
+     "rel": "history/screengrabs-grab_2_html/20020310012820.html",
+     "url": "/screengrabs/grab_2.html",
+     "original": "http://www.crashbandicoot.com:80/screengrabs/grab_2.html",
+     "wayback": "https://web.archive.org/web/20020310012820id_/http://www.crashbandicoot.com:80/screengrabs/grab_2.html",
+     "capture": "20020310012820/www.crashbandicoot.com/screengrabs/grab_2.html",
+     "sha256": "d65520f553918b313f355a50eadb13ccc7d8ea689128f4a62b4331d082b5a6aa",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/screengrabs/grab_4.html",
+   "slug": "screengrabs-grab_4_html",
+   "urls": [
+    "/screengrabs/grab_4.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20020310014538",
+     "rel": "history/screengrabs-grab_4_html/20020310014538.html",
+     "url": "/screengrabs/grab_4.html",
+     "original": "http://www.crashbandicoot.com:80/screengrabs/grab_4.html",
+     "wayback": "https://web.archive.org/web/20020310014538id_/http://www.crashbandicoot.com:80/screengrabs/grab_4.html",
+     "capture": "20020310014538/www.crashbandicoot.com/screengrabs/grab_4.html",
+     "sha256": "38ae2332ce34440e434f66ee9d1f162653413a635a02cfba3e983617c4172be8",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/thankyou.html",
+   "slug": "thankyou_html",
+   "urls": [
+    "/thankyou.html"
+   ],
+   "captures": 1,
+   "versions": [
+    {
+     "ts": "20040528093651",
+     "rel": "history/thankyou_html/20040528093651.html",
+     "url": "/thankyou.html",
+     "original": "http://www.crashbandicoot.com:80/thankyou.html",
+     "wayback": "https://web.archive.org/web/20040528093651id_/http://www.crashbandicoot.com:80/thankyou.html",
+     "capture": "20040528093651/www.crashbandicoot.com/thankyou.html",
+     "sha256": "02a1b969ab466f43d719bcc775789e192b03cb920b0aae88cdac5223ad292dae",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/universalinteractive/cheats_crash1.phtml",
+   "slug": "universalinteractive-cheats_crash1_phtml",
+   "urls": [
+    "/universalinteractive/cheats_crash1.phtml"
+   ],
+   "captures": 7,
+   "versions": [
+    {
+     "ts": "20020606192013",
+     "rel": "history/universalinteractive-cheats_crash1_phtml/20020606192013.html",
+     "url": "/universalinteractive/cheats_crash1.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "wayback": "https://web.archive.org/web/20020606192013id_/http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "capture": "20020606192013/www.universalinteractive.com/cheats_crash1.phtml",
+     "sha256": "2c5e0023005b7ebd2947f929738b04f83957d6beeb8a47d5aa7a53f4b75fcc20",
+     "text_changed": true
+    },
+    {
+     "ts": "20020809082911",
+     "rel": "history/universalinteractive-cheats_crash1_phtml/20020809082911.html",
+     "url": "/universalinteractive/cheats_crash1.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "wayback": "https://web.archive.org/web/20020809082911id_/http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "capture": "20020809082911/www.universalinteractive.com/cheats_crash1.phtml",
+     "sha256": "7d374a52480d4f7500bf0717f33794577c9285f70d2c06006f8cd645228e0450",
+     "text_changed": false
+    },
+    {
+     "ts": "20021209124246",
+     "rel": "history/universalinteractive-cheats_crash1_phtml/20021209124246.html",
+     "url": "/universalinteractive/cheats_crash1.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "wayback": "https://web.archive.org/web/20021209124246id_/http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "capture": "20021209124246/www.universalinteractive.com/cheats_crash1.phtml",
+     "sha256": "b59cce725f35905be9ed0c1115e477fa87bfb5fe370b59ea9e33a6811961f92d",
+     "text_changed": true
+    },
+    {
+     "ts": "20030212213645",
+     "rel": "history/universalinteractive-cheats_crash1_phtml/20030212213645.html",
+     "url": "/universalinteractive/cheats_crash1.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "wayback": "https://web.archive.org/web/20030212213645id_/http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "capture": "20030212213645/www.universalinteractive.com/cheats_crash1.phtml",
+     "sha256": "c09f766b52f91a345c877c2f83e23a25520a35564a55c978cb8682584b165fdb",
+     "text_changed": false
+    },
+    {
+     "ts": "20030411104025",
+     "rel": "history/universalinteractive-cheats_crash1_phtml/20030411104025.html",
+     "url": "/universalinteractive/cheats_crash1.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "wayback": "https://web.archive.org/web/20030411104025id_/http://www.universalinteractive.com:80/cheats_crash1.phtml",
+     "capture": "20030411104025/www.universalinteractive.com/cheats_crash1.phtml",
+     "sha256": "d3c938f8dfaf419bcc2086e93baaba9b8b783cc250e450cfb7d6947c1a4a2611",
+     "text_changed": false
+    }
+   ]
+  },
+  {
+   "page": "/universalinteractive/cheats_crash2.phtml",
+   "slug": "universalinteractive-cheats_crash2_phtml",
+   "urls": [
+    "/universalinteractive/cheats_crash2.phtml"
+   ],
+   "captures": 5,
+   "versions": [
+    {
+     "ts": "20020607013657",
+     "rel": "history/universalinteractive-cheats_crash2_phtml/20020607013657.html",
+     "url": "/universalinteractive/cheats_crash2.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash2.phtml",
+     "wayback": "https://web.archive.org/web/20020607013657id_/http://www.universalinteractive.com:80/cheats_crash2.phtml",
+     "capture": "20020607013657/www.universalinteractive.com/cheats_crash2.phtml",
+     "sha256": "b260ac24fe0491d291228c112802c1b171a280da21a10e2be5162128d1ae9bac",
+     "text_changed": true
+    },
+    {
+     "ts": "20020814005957",
+     "rel": "history/universalinteractive-cheats_crash2_phtml/20020814005957.html",
+     "url": "/universalinteractive/cheats_crash2.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash2.phtml",
+     "wayback": "https://web.archive.org/web/20020814005957id_/http://www.universalinteractive.com:80/cheats_crash2.phtml",
+     "capture": "20020814005957/www.universalinteractive.com/cheats_crash2.phtml",
+     "sha256": "b05756976adbdddb310f6fa7ec90320ca4c3a656c993fa7a7ae0adbd3f0da493",
+     "text_changed": false
+    },
+    {
+     "ts": "20030213162216",
+     "rel": "history/universalinteractive-cheats_crash2_phtml/20030213162216.html",
+     "url": "/universalinteractive/cheats_crash2.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash2.phtml",
+     "wayback": "https://web.archive.org/web/20030213162216id_/http://www.universalinteractive.com:80/cheats_crash2.phtml",
+     "capture": "20030213162216/www.universalinteractive.com/cheats_crash2.phtml",
+     "sha256": "0e5f9ecac97cf2ae30320f897d44e5e4f85cb6460e6986741f5e6f08c102a8f1",
+     "text_changed": true
+    }
+   ]
+  },
+  {
+   "page": "/universalinteractive/cheats_crash3.phtml",
+   "slug": "universalinteractive-cheats_crash3_phtml",
+   "urls": [
+    "/universalinteractive/cheats_crash3.phtml"
+   ],
+   "captures": 6,
+   "versions": [
+    {
+     "ts": "20020607130756",
+     "rel": "history/universalinteractive-cheats_crash3_phtml/20020607130756.html",
+     "url": "/universalinteractive/cheats_crash3.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "wayback": "https://web.archive.org/web/20020607130756id_/http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "capture": "20020607130756/www.universalinteractive.com/cheats_crash3.phtml",
+     "sha256": "051c86f66b53b66f5a10820bd43573e5135fc0b549378c396efab32b0d480b7e",
+     "text_changed": true
+    },
+    {
+     "ts": "20021209212149",
+     "rel": "history/universalinteractive-cheats_crash3_phtml/20021209212149.html",
+     "url": "/universalinteractive/cheats_crash3.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "wayback": "https://web.archive.org/web/20021209212149id_/http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "capture": "20021209212149/www.universalinteractive.com/cheats_crash3.phtml",
+     "sha256": "56a99a1dcd6d36b73b56cdba8e310cc5b7db1493de78db289ac3d9786efbd833",
+     "text_changed": true
+    },
+    {
+     "ts": "20030214095525",
+     "rel": "history/universalinteractive-cheats_crash3_phtml/20030214095525.html",
+     "url": "/universalinteractive/cheats_crash3.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "wayback": "https://web.archive.org/web/20030214095525id_/http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "capture": "20030214095525/www.universalinteractive.com/cheats_crash3.phtml",
+     "sha256": "9e13703bc770a6c9f4e42cdc52931e8a1375f475b324fe92500f2df3d42c5762",
+     "text_changed": false
+    },
+    {
+     "ts": "20030411215509",
+     "rel": "history/universalinteractive-cheats_crash3_phtml/20030411215509.html",
+     "url": "/universalinteractive/cheats_crash3.phtml",
+     "original": "http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "wayback": "https://web.archive.org/web/20030411215509id_/http://www.universalinteractive.com:80/cheats_crash3.phtml",
+     "capture": "20030411215509/www.universalinteractive.com/cheats_crash3.phtml",
+     "sha256": "664f1797c9847c06e8c07df2ad450b7f7250af953d53e5c25939f427731e7681",
+     "text_changed": false
+    }
+   ]
+  }
+ ]
+}

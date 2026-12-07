@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd">
+
+<HTML>
+
+ <HEAD>
+  <TITLE>CRASH BANDICOOT</TITLE>
+
+  <META http-equiv="Content-Script-Type" content="text/javascript">
+
+  <SCRIPT TYPE="text/javascript" SRC="Dispatcher.js"></SCRIPT>
+
+  <SCRIPT LANGUAGE="VBScript" SRC="Dispatcher.vbs"></SCRIPT>
+ </HEAD>
+
+
+ <BODY BGCOLOR="#ffffff">
+
+  <SCRIPT LANGUAGE="JavaScript">
+    MM_FlashDispatch(
+	"home.jsp",
+	"5.0",
+	false,				// don't require latest rev. of plug-in
+	"installFlash.html",
+	!MM_FlashUserDemurred(),	// don't install if user said no once
+	"installFlash.html",
+	"installFlash.html",
+	false,
+	true // disable auto-install
+    );
+
+function nitrokart(){
+	window.open('http://nitrokart.crashbandicoot.com', 'nitrokart', 'width=800,height=557,resizable=no,scrollbars=no');
+}
+  </SCRIPT>
+  
+ </BODY>
+ 
+</HTML>

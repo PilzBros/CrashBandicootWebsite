@@ -1,0 +1,117 @@
+# Settings of the site "crashbandicoot" for the WaybackSiteKit build.
+# The kit README tells what each value does. Text that we write here
+# (banner, descriptions) must obey ASD-STE100 (see the kit STE-CHECKLIST.md).
+
+[site]
+id = "crashbandicoot"
+name = "Crash Bandicoot: The Wrath of Cortex Archive"
+game = "Crash Bandicoot: The Wrath of Cortex"
+host = "crashbandicoot.pilzbros.com"
+original_hosts = ["crashbandicoot.com"]
+language = "en"
+hugo = true
+# The Crash pages of the publisher site are in a folder of this site. Three
+# files of those pages have captures only on the publisher's second server
+# (dev.universalinteractive.com, a copy of the same site). MISSING.md tells which.
+host_prefix = { "universalinteractive.com" = "/universalinteractive", "dev.universalinteractive.com" = "/universalinteractive" }
+# The news articles had query addresses. The kit gives each one its own file
+# in the same folder ("news_article.phtml__news-crash_xbox.html").
+case_insensitive = false
+ignore_query = []
+
+[official]
+# The domain showed parked and spam pages in 2001. On 2004-09-24 the home page
+# became a hub that only linked to the sites of other Crash games.
+start = "2002-01-01"
+end = "2004-09-23"
+
+[paths]
+versions = "versions.json"
+captures = "captures"
+known_missing = "known_missing.txt"
+public = "public"
+
+[rights]
+holder = "Universal Interactive, Inc."
+companies = ["Universal Interactive", "Activision"]
+wayback = "https://web.archive.org/web/2003/http://www.crashbandicoot.com/"
+
+[theme]
+# Colours of the 2002 Flash site: black page, rust-orange frame.
+header_bg = "#B9502E"
+header_fg = "#FFFFFF"
+body_bg = "#1B1A1A"
+body_fg = "#E8E0D0"
+link = "#F7B04A"
+accent = "#FF6A2B"
+old_bg = "#3E260C"
+off_bg = "#5A4A3A"
+off_border = "#7B3523"
+hover_bg = "#5A3A1E"
+rule = "#7B3523"
+cur_tag = "#FFE0C0"
+highlight = "#FFD24A"
+font = "Arial,Helvetica,sans-serif"
+font_size = "8pt"
+width = "100%"
+
+[banner]
+label = "UNOFFICIAL ARCHIVE &mdash; NOT A UNIVERSAL INTERACTIVE OR ACTIVISION WEBSITE"
+era = "2002 to 2004"
+text = ""
+
+[seo]
+site_name = "Crash Bandicoot: The Wrath of Cortex Archive"
+title_suffix = " | Crash Bandicoot: The Wrath of Cortex Archive"
+image = "/images/home_05.gif"
+home_description = "An unofficial archive of crashbandicoot.com, the official Crash Bandicoot website from 2002 to 2004, rebuilt from Internet Archive captures."
+default_description = "A page from the official Crash Bandicoot website from 2002 to 2004, rebuilt from Internet Archive captures."
+noindex = ["404.html"]
+
+[seo.game]
+name = "Crash Bandicoot: The Wrath of Cortex"
+platform = "PlayStation 2, Xbox, GameCube"
+date_published = "2001-10-29"
+developer = "Traveller's Tales"
+publisher = "Universal Interactive"
+
+[[seo.descriptions]]
+prefix = "gallery/museum/"
+text = "A picture from the Crash Bandicoot museum gallery on the official Crash Bandicoot website, from Internet Archive captures."
+
+[[seo.descriptions]]
+prefix = "gallery/"
+text = "A screenshot or picture from a gallery of the official Crash Bandicoot website, from Internet Archive captures."
+
+[[seo.descriptions]]
+prefix = "universalinteractive/"
+text = "A Crash Bandicoot page from the Universal Interactive website, from Internet Archive captures."
+
+[versions]
+max_versions = 50
+volatile = []
+not_real_titles = []
+not_real_text = []
+# Many pages are Flash pages or picture pages with almost no text.
+min_text_chars = 0
+# The 2004 home.html only sends the browser to home.jsp. It is not a version.
+redirects_are_pages = false
+exclude = []
+
+[flash]
+ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
+
+[crosslinks]
+enabled = true
+
+[checks]
+max_files = 19000
+issue_ref_patterns = []
+
+[download]
+scope = ["crashbandicoot.com", "universalinteractive.com/cheats_crash", "universalinteractive.com/games_article.phtml", "universalinteractive.com/news_article.phtml", "universalinteractive.com/images/", "universalinteractive.com/flash_elements/gamenav.swf", "dev.universalinteractive.com/images/crash_hints_1.gif", "dev.universalinteractive.com/images/about_box_left.gif", "dev.universalinteractive.com/images/esrb_privacy.gif", "dev.universalinteractive.com/flash_elements/gamenav.swf"]
+match_type = "domain"
+# Skip the subdomains (other games), the Universal articles about other games,
+# the Universal images that the Crash pages do not use, and the files of the
+# later sites on this host (2004 hub, 2006 language sites).
+exclude = ['^https?://(?!(www\.)?crashbandicoot\.com[:/])(?!(www\.|dev\.)?universalinteractive\.com[:/])', 'news_article\.phtml\?news=(?!crash)', '^https?://(www\.)?crashbandicoot\.com(:80)?/(es|fr|uk|us|it|de|splash|img|international_buttons|elements)/', '^https?://(www\.)?crashbandicoot\.com(:80)?/images/(hub|esrb\.jpg|everyone\.jpg|pink\.jpg)', 'universalinteractive\.com(:80)?/images/(?!(about_box_|about_contact|about_jobs|about_links|about_partners|back_to_games|back_to_news|crash_hints_|E-Micon_MED|esrb_privacy|games_text_top|grad_bg_tile|news_(archive_button|bot1|bot2|crash_sidebar|left_bot_crn|left|right_bot_crn|rt|top)\.gif|spacer|ui_left))']
