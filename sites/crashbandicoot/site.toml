@@ -63,7 +63,7 @@ text = ""
 [seo]
 site_name = "Crash Bandicoot: The Wrath of Cortex Archive"
 title_suffix = " | Crash Bandicoot: The Wrath of Cortex Archive"
-image = "/images/home_05.gif"
+image = "/share.png"                  # made from the Flash home page
 home_description = "An unofficial archive of crashbandicoot.com, the official Crash Bandicoot website from 2002 to 2004, rebuilt from Internet Archive captures."
 default_description = "A page from the official Crash Bandicoot website from 2002 to 2004, rebuilt from Internet Archive captures."
 noindex = ["404.html"]

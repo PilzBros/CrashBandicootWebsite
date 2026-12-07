@@ -13,6 +13,7 @@ Universal Interactive and Activision do not host or endorse this site. *Crash Ba
 ```
 .commit-identity            the allowed commit author
 kit/                        pinned copy of WaybackSiteKit (do not edit)
+social-preview.png          the 1280x640 repo picture, from the art of the site
 sites/
   crashbandicoot/
     site.toml               settings of the site
@@ -66,6 +67,10 @@ The raw Internet Archive data is not in this repo. To get it again, use the kit 
 4. Make the page versions: `bash kit/wsk.sh make_versions crashbandicoot`.
 5. Put the files and query pages into `static/`: `bash kit/wsk.sh place crashbandicoot`.
 6. Build the site and examine the result.
+
+## Repo picture
+
+GitHub has no API for the repo picture. To set it, upload `social-preview.png` one time in the repo settings (**Settings > General > Social preview**). The same art is the share image of the site (`static/share.png`).
 
 ## Commits
 
