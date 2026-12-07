@@ -107,6 +107,18 @@ ruffle_url = "https://unpkg.com/@ruffle-rs/ruffle"
 enabled = true
 path = "/contents/"
 banner_link = true
+sections = [
+  ["/universalinteractive/", "Cheats and news from Universal Interactive"],
+  ["/", "Home pages and newsletter"],
+  ["/gallery/ps2_screenshots/", "Gallery: Wrath of Cortex screenshots (PlayStation 2)"],
+  ["/gallery/ps2_clips/", "Gallery: Wrath of Cortex video clips"],
+  ["/gallery/bts/", "Gallery: behind the scenes"],
+  ["/gallery/museum/", "Gallery: Crash museum"],
+  ["/gallery/screenshots/", "Gallery: The Huge Adventure screenshots (Game Boy Advance)"],
+  ["/gallery/ntranc_screenshots/", "Gallery: N-Tranced screenshots (Game Boy Advance)"],
+  ["/screengrabs/", "Screen grabs (2002)"],
+]
+labels = { "/universalinteractive/cheats_crash1.phtml" = "Wrath of Cortex cheats and tips, page 1: basic moves", "/universalinteractive/cheats_crash2.phtml" = "Wrath of Cortex cheats and tips, page 2", "/universalinteractive/cheats_crash3.phtml" = "Wrath of Cortex cheats and tips, page 3", "/universalinteractive/news_article.phtml__news-crash_xbox.html" = "News: Wrath of Cortex comes to Xbox (January 2002)", "/universalinteractive/games_article.phtml__news-crash_release.html" = "News: The Huge Adventure for Game Boy Advance (August 2001)", "/" = "Home page (Flash, latest version)", "/home.html" = "Home page (Flash, 2002 and 2003 versions)", "/home.jsp" = "Home page (Flash, 2003 and 2004 versions)", "/home.php" = "Home page (Flash, 2003 versions)", "/home.php__playNitro-1.html" = "Home page with the Nitro Kart preview (May 2003)", "/installFlash.html" = "Page for visitors without Flash", "/newsletter.html" = "Newsletter sign-up", "/thankyou.html" = "Newsletter: thank you" }
 
 [crosslinks]
 enabled = true

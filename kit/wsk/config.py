@@ -90,7 +90,8 @@ DEFAULTS = {
     },
     "localize": {"wayback_hosts": []},
     "crosslinks": {"enabled": True},
-    "contents": {"enabled": False, "path": "/contents/", "banner_link": True},
+    "contents": {"enabled": False, "path": "/contents/", "banner_link": True,
+                 "sections": [], "labels": {}},
     "checks": {
         "max_files": 19000,
         "max_file_bytes": 25 * 1024 * 1024,

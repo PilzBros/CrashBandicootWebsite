@@ -155,7 +155,7 @@ The output goes into `sites/<site>/public`. The build does these steps. When a s
 | 2 | `normalize_charset` | Changes all pages to UTF-8. |
 | 3 | `versions` | Shows the latest capture on each page. Adds the PAGE HISTORY bar and the `/history/` pages. Makes redirect pages for the other addresses of a page (for example `default.asp`). |
 | 4 | `localize` | Changes links to the original host into links to our files. Sends links to pages outside the site to the Wayback Machine. Adds `_headers` rules for `.php`, `.phtml`, `.asp`, `.aspx`, `.shtml`, `.jsp` and `.cfm` pages. |
-| 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. The archive notice links to it. Use it when the menu of the old site is a lost Flash movie. |
+| 4b | `contents` | When `[contents] enabled = true`: makes a page with a link to each recovered page. The top bar of the archive notice gets the buttons **HOME** and **ALL PAGES**. Use it when the menu of the old site is a lost Flash movie. |
 | 5 | `sitemap` | Makes `sitemap.xml` and `robots.txt`. |
 | 6 | `seo` | Adds the description, canonical address, Open Graph, Twitter, hreflang and JSON-LD tags. |
 | 7 | `crosslinks` | Changes links to original hosts into links to our live sites. |

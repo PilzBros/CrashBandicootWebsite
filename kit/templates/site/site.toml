@@ -96,7 +96,9 @@ enabled = true
 [contents]
 enabled = false                       # true: make a page with a link to each recovered page
 path = "/contents/"
-banner_link = true                    # the archive notice links to the contents page
+banner_link = true                    # buttons HOME and ALL PAGES in the archive notice
+sections = []                         # headings for folders, for example [["/gallery/", "Galleries"]]
+labels = {}                           # names for pages with an unclear old title
 
 [checks]
 max_files = 19000

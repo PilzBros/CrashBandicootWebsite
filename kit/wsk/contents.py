@@ -10,7 +10,14 @@ The step is off by default. Turn it on in site.toml:
     [contents]
     enabled = true
     path = "/contents/"        # address of the page
-    banner_link = true         # the archive notice links to the page
+    banner_link = true         # buttons HOME and ALL PAGES in the archive notice
+    # Optional: headings for folders, in this order (the first match is used).
+    sections = [["/gallery/museum/", "Museum"], ["/", "Main pages"]]
+    # Optional: a name for a page, when its old <title> does not tell what it is.
+    labels = { "/cheats1.html" = "Cheats, page 1" }
+
+Pages that no section matches go under their folder name. With a label, the
+old title shows after the address.
 
 The list comes from versions.json (each page and its number of versions) and
 from manifest.json "queries" (pages with a query string). The title of each
@@ -70,24 +77,43 @@ def title_of(public, path):
     return t
 
 
+def section_of(sections, path):
+    folder = path.rsplit("/", 1)[0] + "/"
+    for prefix, name in sections:
+        if prefix == "/" and folder != "/":
+            continue        # "/" is the main folder only, not all folders
+        if folder.startswith(prefix):
+            return (sections.index([prefix, name]), name)
+    return (len(sections), folder)
+
+
 def build(site):
     t = versions.theme(site)
+    c = site["contents"]
+    sections = [list(s) for s in c.get("sections", [])]
+    labels = c.get("labels", {})
     hosts = ", ".join(site["site"]["original_hosts"]) or site["site"]["name"]
     groups = {}
     for path, original, n in entries(site):
         title = title_of(site.public, path)
         if title is None:
             continue
-        top = path.strip("/").split("/", 1)[0] if "/" in path.strip("/") else ""
-        groups.setdefault(top, []).append((path, original, n, title))
+        key = section_of(sections, path)
+        if key[0] == len(sections) and key[1] == "/":
+            key = (len(sections), "Main folder")
+        groups.setdefault(key, []).append((path, original, n, title))
     rows = []
-    for top in sorted(groups):
-        rows.append("<h2>%s</h2>\n<ul>" % (html.escape("/" + top + "/") if top else "Main folder"))
-        for path, original, n, title in groups[top]:
-            label = title or path
+    for key in sorted(groups):
+        rows.append("<h2>%s</h2>\n<ul>" % html.escape(key[1]))
+        for path, original, n, title in groups[key]:
             more = ", %d versions" % n if n > 1 else ""
-            rows.append('<li><a href="%s">%s</a> <span class="meta">(%s%s)</span></li>'
-                        % (html.escape(path), html.escape(label), html.escape(path), more))
+            if path in labels:
+                name = labels[path]
+                meta = "%s%s%s" % (path, more, (", old title: " + title) if title else "")
+            else:
+                name, meta = title or path, path + more
+            rows.append('<li><a href="%s">%s</a> <span class="meta">(%s)</span></li>'
+                        % (html.escape(path), html.escape(name), html.escape(meta)))
         rows.append("</ul>")
     total = sum(len(v) for v in groups.values())
     history = '<a href="/history/">page history</a>' if site["versions"]["history_index"] else "page history"

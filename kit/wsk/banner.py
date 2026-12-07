@@ -56,10 +56,21 @@ def banner_html(site):
             text += " <i>%s</i> and the original site content are &copy; %s." % (
                 esc(s["game"]), esc(r["holder"].rstrip(".")))
     c = site["contents"]
+    nav = ""
     if c["enabled"] and c["banner_link"]:
         path = c["path"] if c["path"].endswith(("/", ".html")) else c["path"] + "/"
         text += (' <a href="%s" style="color:%s;">Open the list of all recovered pages</a>.'
                  % (html.escape(path, quote=True), t["link"]))
+        # Buttons in the top bar, so that a visitor can find the pages also
+        # when the menu of the old site (for example a Flash menu) is lost.
+        btn = ("display:inline-block;margin-left:4px;padding:1px 8px;border:1px solid %s;"
+               "border-radius:8px;background:%s;color:%s;text-decoration:none;font-weight:bold;"
+               % (t["header_fg"], t["body_bg"], t["link"]))
+        nav = ('<td align="right" bgcolor="%s" style="background:%s;padding:2px 6px;'
+               'white-space:nowrap;font-family:%s;font-size:%s;">'
+               '<a href="/" style="%s">HOME</a><a href="%s" style="%s">ALL PAGES &#9656;</a></td>'
+               % (t["header_bg"], t["header_bg"], t["font"], t["font_size"], btn,
+                  html.escape(path, quote=True), btn))
     width = t["width"]
     width_attr = width[:-2] if width.endswith("px") else width
     style = "font-family:%s;font-size:%s;" % (t["font"], t["font_size"])
@@ -69,11 +80,11 @@ def banner_html(site):
         'aria-label="Archive notice" style="border:1px solid %s;margin:0 0 6px 0;">'
         % (width_attr, t["border"]),
         '<tr><td bgcolor="%s" style="background:%s;padding:2px 6px;%sfont-weight:bold;'
-        'color:%s;letter-spacing:1px;">%s</td></tr>'
-        % (t["header_bg"], t["header_bg"], style, t["header_fg"], label),
-        '<tr><td bgcolor="%s" style="background:%s;padding:4px 6px;%sline-height:1.35;'
+        'color:%s;letter-spacing:1px;">%s</td>%s</tr>'
+        % (t["header_bg"], t["header_bg"], style, t["header_fg"], label, nav),
+        '<tr><td%s bgcolor="%s" style="background:%s;padding:4px 6px;%sline-height:1.35;'
         'color:%s;">%s</td></tr>'
-        % (t["body_bg"], t["body_bg"], style, t["body_fg"], text),
+        % (' colspan="2"' if nav else "", t["body_bg"], t["body_bg"], style, t["body_fg"], text),
         "</table>",
         "<!-- archive-banner:end -->",
         ""])
