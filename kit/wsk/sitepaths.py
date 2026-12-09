@@ -6,11 +6,29 @@ give the same path to the same original address.
 Rules:
   - An address belongs to the site when its host is one of [site]
     original_hosts (or a key of [site] host_prefix), when it is in
-    [download] scope, and when no [download] exclude pattern matches it.
+    [download] scope, and when no [download] exclude or store_only pattern
+    matches it. The download tool skips only the exclude patterns, so the
+    raw store still gets the store_only addresses (for example a second
+    address form of the same pages).
     When [download] scope is empty, all paths of the original hosts belong
     to the site.
   - The path is the URL path, unquoted. [site] host_prefix puts the pages of
-    a second host in a folder ({"korea.example.com" = "/korea"}).
+    a second host in a folder ({"korea.example.com" = "/korea"}). Root
+    links on the pages of that host ("/img/a.gif") go to the same folder
+    ("/korea/img/a.gif"). [site] host_origin gives the start of the Wayback
+    links for such a host (default: "http://www." + host).
+  - A second host in original_hosts with no host_prefix keeps its paths at
+    the root. Its [download] scope path tells which pages are from that
+    host: with scope "microsoft.com/games/zoo2", the page "/games/zoo2/a.asp"
+    is from microsoft.com and the other pages are from the first host.
+  - [site] moved_hosts lists hosts that served the same site at other times
+    (the site moved from host to host). Their pages have the same paths as
+    the pages of the first host, so a moved host does not own its [download]
+    scope folder (the rule above does not apply to it).
+  - [site] path_alias puts the pages of a copy of a folder on the pages of
+    the main folder: [["dev.example.com/copy/", "/main/"]] gives
+    "/copy/a.html" the path "/main/a.html". Thus the captures of the copy
+    are versions of the main page. The "from" part ignores case.
   - When [site] case_insensitive is true, the path is in lowercase. Use this
     for sites from servers that did not look at the case of a path (IIS).
     The old pages link to "/Games/x/" and "/games/X/" for the same file.
@@ -39,6 +57,16 @@ class SitePaths:
         s = site["site"]
         self.hosts = {norm_host(h) for h in s["original_hosts"]}
         self.host_prefix = {norm_host(k): v.rstrip("/") for k, v in s.get("host_prefix", {}).items()}
+        hosts = s["original_hosts"]
+        main = norm_host(hosts[0]) if hosts else ""
+        self.origin = s.get("origin") or ("http://www." + main if main else "")
+        self.host_origin = {h: "http://www." + h for h in self.host_prefix}
+        self.host_origin.update({norm_host(k): v.rstrip("/")
+                                 for k, v in s.get("host_origin", {}).items()})
+        self.alias = []
+        for frm, to in s.get("path_alias", []):
+            h, _, p = frm.partition("/")
+            self.alias.append((norm_host(h), "/" + p.strip("/"), "/" + to.strip("/")))
         self.ci = bool(s.get("case_insensitive", False))
         self.ignore = {x.lower() for x in s.get("ignore_query", [])}
         d = site["download"]
@@ -46,7 +74,16 @@ class SitePaths:
         for sc in d["scope"]:
             h, _, p = sc.partition("/")
             self.scopes.append((norm_host(h), ("/" + p) if p else ""))
-        self.exclude = [re.compile(x) for x in d["exclude"]]
+        self.exclude = [re.compile(x) for x in d["exclude"] + d.get("store_only", [])]
+        self.moved = {norm_host(h) for h in s.get("moved_hosts", [])}
+        # (lowercase scope path, host) of the other hosts at the root.
+        self.path_hosts = sorted(
+            {(sp.lower(), sh) for sh, sp in self.scopes
+             if sp and sh != main and sh in self.hosts and sh not in self.host_prefix
+             and sh not in self.moved},
+            key=lambda x: -len(x[0]))
+        for _sp, sh in self.path_hosts:
+            self.host_origin.setdefault(sh, "http://www." + sh)
 
     # ---- scope -----------------------------------------------------------
     def own_host(self, host):
@@ -80,11 +117,48 @@ class SitePaths:
         if not path.startswith("/"):
             path = "/" + path
         host = norm_host(host)
+        for ah, frm, to in self.alias:
+            low = path.lower()
+            if host == ah and (low == frm.lower() or low.startswith(frm.lower() + "/")):
+                path = to + path[len(frm):]
+                break
         if host in self.host_prefix:
             path = self.host_prefix[host] + path
         if self.ci:
             path = path.lower()
         return path
+
+    def origin_for_host(self, host):
+        """The start of the Wayback links for an original host."""
+        host = norm_host(host)
+        if host in self.host_origin:
+            return self.host_origin[host]
+        if host in self.hosts or not host:
+            return self.origin
+        return "http://" + host
+
+    def original_of(self, path):
+        """(origin, original path) for a path on our site: the reverse of
+        norm_path. "/korea/img/a.gif" -> ("http://korea.example.com", "/img/a.gif")."""
+        if not path.startswith("/"):
+            path = "/" + path
+        best = None
+        for host, prefix in self.host_prefix.items():
+            if prefix and (path == prefix or path.startswith(prefix + "/")):
+                if best is None or len(prefix) > len(self.host_prefix[best]):
+                    best = host
+        if best is None:
+            lp = path.lower()
+            for sp, sh in self.path_hosts:
+                if lp == sp or lp.startswith(sp.rstrip("/") + "/"):
+                    return self.host_origin[sh], path
+            return self.origin, path
+        return self.host_origin[best], path[len(self.host_prefix[best]):] or "/"
+
+    def original_host_of(self, path):
+        """The original host (no "www.") of a path on our site."""
+        origin, _ = self.original_of(path)
+        return norm_host(urllib.parse.urlsplit(origin).hostname or "")
 
     def norm_query(self, query):
         if self.ignore and query:

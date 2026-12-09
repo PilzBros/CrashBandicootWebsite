@@ -14,11 +14,23 @@ styles are inline, because many old captures load no style sheet.
 Each page gets one block between <!-- archive-banner:start --> and
 <!-- archive-banner:end -->, directly after <body>. A second run replaces it.
 Redirect pages are not changed.
+
+A site with more than one original site (see [site] host_prefix) can give
+each folder its own original host, era and Wayback link:
+
+    [[banner.sections]]
+    prefix = "/korea/"
+    host = "korea.example.com"
+    era = "2002 to 2004"
+    wayback = "https://web.archive.org/web/2003/http://korea.example.com/"
+
+The pages in that folder get these values in the notice. The other values
+come from [banner] and [rights].
 """
 import html
 
 from wsk import config
-from wsk.html_util import BODY_RE, block_re, count, is_redirect_shim, pages, read, report, write
+from wsk.html_util import BODY_RE, block_re, body_start, count, is_redirect_shim, pages, read, report, write
 
 BLOCK_RE = block_re("archive-banner")
 
@@ -30,15 +42,44 @@ def join_names(names):
     return ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def banner_html(site):
-    t, s, r, b = site["theme"], site["site"], site["rights"], site["banner"]
+def label_of(site):
+    """The label of the notice: [banner] label, or the default with the first company."""
+    r, b = site["rights"], site["banner"]
+    companies = r["companies"] or ([r["holder"]] if r["holder"] else [])
+    if b["label"]:
+        return b["label"]
+    if not companies:
+        return "UNOFFICIAL ARCHIVE"
+    name = companies[0]
+    article = "AN" if name[:1].upper() in "AEIOU" else "A"
+    return "UNOFFICIAL ARCHIVE &mdash; NOT %s %s WEBSITE" % (article, html.escape(name, quote=False).upper())
+
+
+def section_of(site, rel):
+    """The [[banner.sections]] entry for a page, or None. The longest prefix wins."""
+    path = "/" + rel.lstrip("/")
+    if path.startswith("/history/"):
+        path = path[len("/history"):]     # an old version of a page in the folder
+    best = None
+    for sec in site["banner"].get("sections", []):
+        pre = "/" + sec["prefix"].strip("/") + "/"
+        if path.startswith(pre) and (best is None or len(pre) > len(best[0])):
+            best = (pre, sec)
+    return best[1] if best else None
+
+
+def banner_html(site, section=None):
+    t, s, r, b = site["theme"], site["site"], site["rights"], dict(site["banner"])
     esc = lambda x: html.escape(x, quote=False)
     companies = r["companies"] or ([r["holder"]] if r["holder"] else [])
     host = (s["original_hosts"] or [s["host"]])[0]
-    wayback = r["wayback"] or "https://web.archive.org/web/*/%s" % host
-    label = b["label"] or (
-        "UNOFFICIAL ARCHIVE &mdash; NOT AN %s WEBSITE" % esc(companies[0]).upper()
-        if companies else "UNOFFICIAL ARCHIVE")
+    wayback = r["wayback"]
+    if section:
+        host = section.get("host") or host
+        wayback = section.get("wayback") or ""
+        b["era"] = section.get("era", b["era"])
+    wayback = wayback or "https://web.archive.org/web/*/%s" % host
+    label = label_of(site)
     link = '<a href="%s" style="color:%s;">Internet Archive Wayback Machine</a>' % (
         html.escape(wayback, quote=True), t["link"])
     if b["text"]:
@@ -95,10 +136,10 @@ def process(path, block, check):
     if is_redirect_shim(original):
         return "skipped-redirect-page"
     work = BLOCK_RE.sub("", original)
-    m = BODY_RE.search(work)
-    if not m:
+    at = body_start(work)
+    if at is None:
         return "skipped-no-body"
-    new = work[:m.end()] + "\n" + block + work[m.end():].lstrip("\n")
+    new = work[:at] + "\n" + block + work[at:].lstrip("\n")
     if new == original:
         return "unchanged"
     if not check:
@@ -110,10 +151,14 @@ def main():
     args = config.parser("Add the archive notice to every page.").parse_args()
     site = config.load(args)
     config.need_public(site)
-    block = banner_html(site)
+    blocks = {}
     counts = {}
-    for path, _rel in pages(site.public):
-        count(counts, process(path, block, args.check))
+    for path, rel in pages(site.public):
+        sec = section_of(site, rel)
+        key = sec["prefix"] if sec else ""
+        if key not in blocks:
+            blocks[key] = banner_html(site, sec)
+        count(counts, process(path, blocks[key], args.check))
     report("banner", "checked" if args.check else "processed", counts)
 
 

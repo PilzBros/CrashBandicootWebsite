@@ -23,6 +23,7 @@ The exit status is not zero when an internal link or an anchor is broken.
 
 import json
 import os
+import re
 import posixpath
 import sys
 import urllib.parse
@@ -48,7 +49,21 @@ ASSET_SUFFIXES = {
     ".gif", ".jpg", ".jpeg", ".png", ".css", ".js", ".ico", ".exe", ".zip",
     ".cse", ".pro", ".pdf", ".xml", ".txt", ".swf", ".mp3", ".wav",
 }
-INERT_PREFIXES = ("mailto:", "tel:", "javascript:", "data:", "#")
+# "FSCommand:" is not a file: Flash pages list the commands that the movie
+# sends to the page ("FSCommand:openWindow") as links.
+def browser_url(url):
+    """The address as the browser reads it: the URL parser removes each tab and
+    newline (an old page can have an href with a missing quote over lines)."""
+    return re.sub(r"[\t\n\r]", "", url)
+
+
+def is_top(frag):
+    """True for "#top": with no element of that name, the browser goes to the
+    top of the page (HTML standard, "find a potential indicated element")."""
+    return frag.lower() == "top"
+
+
+INERT_PREFIXES = ("mailto:", "tel:", "javascript:", "data:", "fscommand:", "#")
 
 
 class PageParser(HTMLParser):
@@ -83,8 +98,12 @@ class PageParser(HTMLParser):
             self.redirect_shim = self._noindex and self._replace
 
 
+SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*://", re.IGNORECASE)
+
+
 def is_external(url):
-    return url.lower().startswith(("http://", "https://", "//"))
+    # Any "scheme://" address is outside the site, also "ftp://" and "gopher://".
+    return url.startswith("//") or bool(SCHEME_RE.match(url))
 
 
 def is_inert(url):
@@ -114,7 +133,14 @@ def resolve_internal(public_root, src_rel, url):
     """
     path = url.split("?", 1)[0].split("#", 1)[0]
     if not path:
-        return None, None
+        if not url.startswith("?"):
+            return None, None
+        # "?sort=title" is the same page with a query string. The static host
+        # sends the page and does not look at the query. A <base> folder
+        # (src_rel "dir/_") gives the index page of that folder.
+        page = src_rel[:-1] + "index.html" if src_rel == "_" or src_rel.endswith("/_") else src_rel
+        fs = os.path.join(public_root, page.replace("/", os.sep))
+        return (fs, page) if os.path.isfile(fs) else (None, page)
     if path.startswith("/"):
         rel = path.lstrip("/")
     else:
@@ -224,12 +250,13 @@ def main():
 
     for rel in pages:
         for url in page_refs.get(rel, []):
+            url = browser_url(url)
             n_links += 1
             if is_inert(url):
                 # A bare "#name" fragment on the same page still must resolve.
                 if url.startswith("#") and len(url) > 1:
                     frag = url[1:]
-                    if frag in anchors.get(rel, set()):
+                    if frag in anchors.get(rel, set()) or is_top(frag):
                         n_anchor_ok += 1
                     elif "%s#%s" % (rel, frag) in known_anchors:
                         known_missing.append((rel, url))
@@ -264,7 +291,7 @@ def main():
             # anchor applies, so its anchors cannot be checked statically.
             if frag and target_rel and target_rel.endswith(PAGE_EXT) \
                     and target_rel not in shim_pages:
-                if frag in anchors.get(target_rel, set()):
+                if frag in anchors.get(target_rel, set()) or is_top(frag):
                     n_anchor_ok += 1
                 elif "%s#%s" % (target_rel, frag) in known_anchors:
                     known_missing.append((rel, url))
